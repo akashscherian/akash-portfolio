@@ -127,11 +127,14 @@ h1 .letter { font-variation-settings: "wdth" var(--w, 75), "wght" var(--b, 800);
 .entries article > p, .entries article ul { max-width: 62ch; margin-top: 0.6rem; }
 .entries ul { padding-left: 1.15rem; }
 .entries li { margin-top: 0.25rem; }
-.project { display: block; text-decoration: none; border-top: 2px solid var(--fg); padding: 1.1rem 0; margin-bottom: -1.1rem; transition: padding 0.2s, background-color 0.12s, color 0.12s; }
-.project p { max-width: 62ch; margin-top: 0.45rem; }
+/* The title link covers the whole card. Other links in a card sit above it. */
+.project { position: relative; border-top: 2px solid var(--fg); padding: 1.1rem 0; margin-bottom: -1.1rem; transition: box-shadow 0.2s, background-color 0.12s, color 0.12s; }
+.project h3 a { text-decoration: none; }
+.project h3 a::after { content: ""; position: absolute; inset: 0; }
+.project p a { position: relative; z-index: 1; }
 .project h3 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); letter-spacing: -0.015em; }
-.project:hover, .project:focus-visible { background: var(--fg); color: var(--bg); padding-inline: 1.1rem; }
-.project:hover .stack, .project:focus-visible .stack { color: inherit; }
+.project:is(:hover, :has(:focus-visible)) { background: var(--fg); color: var(--bg); box-shadow: 1.1rem 0 var(--fg), -1.1rem 0 var(--fg); }
+.project:is(:hover, :has(:focus-visible)) .stack { color: inherit; }
 .next { border-top: 2px solid var(--fg); padding-top: 1.1rem; }
 
 .place-grid { display: grid; gap: 2rem 3rem; align-items: center; }

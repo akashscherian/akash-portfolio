@@ -1,571 +1,215 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Akash Suresh Cherian — AI, Solutions &amp; Forward Deployed Engineering</title>
-  <meta name="description" content="M.Eng. Artificial Intelligence student at Hochschule RheinMain (Germany) and former Solutions Architect at Leucine AI. Available for Werkstudent roles in Solutions Engineering, Forward Deployed Engineering, AI, and Security." />
-  <meta property="og:title" content="Akash Suresh Cherian — AI, Solutions & Forward Deployed Engineering" />
-  <meta property="og:description" content="M.Eng. AI @ Hochschule RheinMain | Ex-Solutions Architect @ Leucine AI | 21 CFR Part 11, Python, Applied ML & Security." />
-  <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230b0f17%22/><text x=%2250%25%22 y=%2264%25%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2246%22 fill=%22%2338bdf8%22>AC</text></svg>" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akash Suresh Cherian, Werkstudent in AI and Solutions Engineering</title>
+  <meta name="description" content="M.Eng. AI student in Rüsselsheim am Main. Former Solutions Architect for pharma software. Looking for a Werkstudent role in the Rhine-Main area.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://akashscherian.github.io/akash-portfolio/">
+  <meta property="og:title" content="Akash Suresh Cherian">
+  <meta property="og:description" content="I put AI to work in pharma factories, where every record has to be right. Looking for a Werkstudent role in the Rhine-Main area.">
+  <meta property="og:image" content="https://akashscherian.github.io/akash-portfolio/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://akashscherian.github.io/akash-portfolio/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='white' stroke='black' stroke-width='2'/><path d='M16 1a15 15 0 0 1 0 30z'/></svg>">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Set the theme before the first paint so the page never flashes.
+    (() => {
+      let theme = null;
+      try { theme = localStorage.getItem("portfolio-theme"); } catch {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="bg-ambient" aria-hidden="true"></div>
-  <div class="bg-grid" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <nav class="container nav-inner" aria-label="Primary navigation">
-      <a href="#top" class="brand">
-        <span class="brand-mark" aria-hidden="true">AC</span>
-        <span>akash.cherian</span>
-      </a>
-
-      <div class="nav-links" id="nav-links">
-        <a href="#capabilities">Focus</a>
-        <a href="#playground">Live Lab</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#roadmap">Next Builds</a>
-      </div>
-
-      <div class="nav-actions">
-        <button id="cmd-open-btn" class="cmd-trigger" type="button" aria-label="Open command palette">
-          <span>Quick Jump</span>
-          <kbd>⌘K</kbd>
-        </button>
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
-          <span class="theme-icon" aria-hidden="true">◐</span>
-        </button>
-        <a href="#contact" class="btn btn-sm btn-primary">Connect</a>
-      </div>
+  <header class="wrap top">
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <button id="invert" class="invert" type="button" aria-pressed="false">
+      <span class="invert-dot" aria-hidden="true"></span>Invert
+    </button>
   </header>
 
-  <main id="top">
-    <!-- HERO BENTO -->
-    <section class="hero container">
-      <div class="hero-bento">
-        <div class="hero-main spotlight-card">
-          <div class="status-pill">
-            <span class="pulse" aria-hidden="true"></span>
-            Available as Werkstudent in Germany · 20h/week semester, full-time in breaks
-          </div>
-
-          <h1>Akash Suresh Cherian</h1>
-          <p class="hero-subtitle">
-            M.Eng. Artificial Intelligence @ Hochschule RheinMain · Solutions &amp; Forward Deployed Engineering
-          </p>
-
-          <p class="hero-summary">
-            I bridge client discovery and production engineering. Before moving to Germany in October 2026 for my
-            Master’s in AI, I spent <strong>14 months as a Solutions Architect at Leucine AI</strong>, owning GMP
-            pharmaceutical rollouts across US and Indian sites—digitizing 300+ paper logbooks, shipping AI-assisted
-            e-logs, and configuring FDA 21 CFR Part 11 controls.
-          </p>
-
-          <div class="hero-cta">
-            <a href="#playground" class="btn btn-primary">Try Live FDE / Security Lab</a>
-            <a href="#projects" class="btn btn-outline">Explore Projects</a>
-            <a href="https://github.com/akashscherian" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/akash-s-cherian-a119b2118" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
-            <button id="copy-email-btn" type="button" class="btn btn-ghost" data-email="akashscherian@gmail.com">
-              Copy Email
-            </button>
-          </div>
-        </div>
-
-        <aside class="hero-side">
-          <div class="dossier-card spotlight-card">
-            <div class="dossier-head">
-              <span class="mono-label">CANDIDATE DOSSIER</span>
-              <span class="live-chip">DE · Rüsselsheim</span>
-            </div>
-            <dl class="dossier-list">
-              <div>
-                <dt>Degree</dt>
-                <dd>M.Eng. AI &amp; Advanced IT (2026–Present)</dd>
-              </div>
-              <div>
-                <dt>Prior Role</dt>
-                <dd>Solutions Architect @ Leucine AI (14 mo)</dd>
-              </div>
-              <div>
-                <dt>Target Roles</dt>
-                <dd>Werkstudent: FDE, Solutions Eng, AI &amp; Security</dd>
-              </div>
-              <div>
-                <dt>Languages</dt>
-                <dd>English C1 (IELTS 7.5) · German A1 (learning)</dd>
-              </div>
-              <div>
-                <dt>Reference</dt>
-                <dd>Nobel Philip, Delivery Manager @ Leucine AI</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="metrics-mini">
-            <div class="metric-card spotlight-card">
-              <span class="metric-value">300+</span>
-              <span class="metric-label">GMP logbooks digitized</span>
-            </div>
-            <div class="metric-card spotlight-card">
-              <span class="metric-value">3–4h → sec</span>
-              <span class="metric-label">Validation narration automated</span>
-            </div>
-            <div class="metric-card spotlight-card">
-              <span class="metric-value">20+</span>
-              <span class="metric-label">Operators &amp; QA trained</span>
-            </div>
-            <div class="metric-card spotlight-card">
-              <span class="metric-value">9.10 / 10</span>
-              <span class="metric-label">B.E. CGPA · IEEE Co-Author</span>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- CAPABILITIES -->
-    <section id="capabilities" class="section container reveal">
-      <div class="section-head">
-        <span class="eyebrow">01 / Engineering DNA</span>
-        <h2>Built for Messy Enterprise Reality</h2>
-        <p>Combining customer-facing Forward Deployed delivery with regulated AI and security-minded engineering.</p>
-      </div>
-
-      <div class="cards-3">
-        <article class="card spotlight-card">
-          <div class="card-tag">Forward Deployed &amp; Solutions</div>
-          <h3>Discovery to Production Go-Live</h3>
-          <p>
-            End-to-end ownership from client discovery calls and shop-floor workshops to system configuration,
-            UAT, defect closure, OQ/PQ validation, and training 20+ operators and QA staff.
-          </p>
-          <ul class="mini-list">
-            <li>Client workshops &amp; scope delivery</li>
-            <li>Rapid internal automation tooling</li>
-            <li>QA, Production, IT &amp; Engineering alignment</li>
-          </ul>
-        </article>
-
-        <article class="card spotlight-card">
-          <div class="card-tag">Regulated AI &amp; Data Integrity</div>
-          <h3>Trustworthy AI under GxP Controls</h3>
-          <p>
-            Hands-on experience shipping AI-assisted e-logs under FDA 21 CFR Part 11 and ALCOA+ standards—iterating
-            prompts and deterministic checks until client QA teams sign off.
-          </p>
-          <ul class="mini-list">
-            <li>Audit trails, e-signatures &amp; RBAC workflows</li>
-            <li>Prompt engineering &amp; structured extraction</li>
-            <li>SQL reconciliation, Pentaho ETL &amp; REST API testing</li>
-          </ul>
-        </article>
-
-        <article class="card spotlight-card">
-          <div class="card-tag">Security &amp; Applied ML</div>
-          <h3>Defensive Systems &amp; Anomaly Detection</h3>
-          <p>
-            Pairing deterministic compliance rules and Scapy packet inspection with Isolation Forest ML so subtle
-            anomalies, suspicious network traffic, and policy gaps surface early.
-          </p>
-          <ul class="mini-list">
-            <li>Python, Flask, scikit-learn (Isolation Forest)</li>
-            <li>Scapy network traffic &amp; anomaly analysis</li>
-            <li>TensorFlow/Keras computer vision pipelines</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE PLAYGROUND -->
-    <section id="playground" class="section container reveal">
-      <div class="section-head row-between">
+  <main id="main">
+    <section class="wrap hero">
+      <h1 id="name"><span class="line">Akash Suresh</span> <span class="line">Cherian</span></h1>
+      <div class="intro">
+        <p class="lede">I put AI to work in pharma factories, where every record has to be right.</p>
         <div>
-          <span class="eyebrow">02 / Interactive Lab</span>
-          <h2>Live FDE &amp; Security Systems Playground</h2>
-          <p>Test two browser-side engineering demos modeled on my compliance audit &amp; AI security architectures.</p>
-        </div>
-        <div class="lab-tabs" role="tablist" aria-label="Select interactive simulator">
-          <button class="lab-tab active" data-lab="audit" type="button" role="tab" aria-selected="true">
-            21 CFR Part 11 Record Auditor
-          </button>
-          <button class="lab-tab" data-lab="guardrail" type="button" role="tab" aria-selected="false">
-            LLM Security &amp; PII Guardrail
-          </button>
-        </div>
-      </div>
-
-      <!-- LAB 1: 21 CFR PART 11 AUDITOR -->
-      <div id="lab-audit" class="lab-shell spotlight-card">
-        <div class="lab-controls">
-          <div class="preset-group">
-            <span class="mono-label">LOAD SAMPLE BATCH RECORD:</span>
-            <div class="preset-btns">
-              <button class="preset-btn active" data-audit-preset="clean" type="button">Clean Record</button>
-              <button class="preset-btn" data-audit-preset="unsigned" type="button">Missing E-Signature</button>
-              <button class="preset-btn" data-audit-preset="timestamp" type="button">Timestamp Drift</button>
-              <button class="preset-btn" data-audit-preset="anomaly" type="button">Out-of-Spec + Anomaly</button>
-            </div>
-          </div>
-          <button id="run-audit-btn" class="btn btn-sm btn-primary" type="button">Run Compliance &amp; ML Audit ▶</button>
-        </div>
-
-        <div class="lab-grid">
-          <div class="lab-pane">
-            <label for="audit-json-input" class="pane-label">Editable Batch Record JSON</label>
-            <textarea id="audit-json-input" class="code-input" spellcheck="false" rows="12"></textarea>
-          </div>
-          <div class="lab-pane">
-            <div class="pane-head">
-              <span class="pane-label">Audit Findings &amp; ALCOA+ Score</span>
-              <span id="audit-score-badge" class="score-badge">—</span>
-            </div>
-            <div class="score-bar-track" aria-hidden="true">
-              <div id="audit-score-fill" class="score-bar-fill"></div>
-            </div>
-            <div id="audit-output" class="lab-output"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- LAB 2: LLM SECURITY GUARDRAIL -->
-      <div id="lab-guardrail" class="lab-shell spotlight-card" hidden>
-        <div class="lab-controls">
-          <div class="preset-group">
-            <span class="mono-label">TEST SECURITY SCENARIO:</span>
-            <div class="preset-btns">
-              <button class="preset-btn active" data-guard-preset="safe" type="button">Normal GMP Query</button>
-              <button class="preset-btn" data-guard-preset="injection" type="button">Prompt Injection</button>
-              <button class="preset-btn" data-guard-preset="pii" type="button">PII &amp; Key Leak</button>
-              <button class="preset-btn" data-guard-preset="sqli" type="button">SQL Injection Probe</button>
-            </div>
-          </div>
-          <button id="run-guard-btn" class="btn btn-sm btn-primary" type="button">Inspect &amp; Guard ▶</button>
-        </div>
-
-        <div class="lab-grid">
-          <div class="lab-pane">
-            <label for="guard-prompt-input" class="pane-label">Incoming User / Agent Prompt</label>
-            <textarea id="guard-prompt-input" class="code-input" spellcheck="false" rows="12"></textarea>
-          </div>
-          <div class="lab-pane">
-            <div class="pane-head">
-              <span class="pane-label">Guardrail Verdict &amp; Audit Event</span>
-              <span id="guard-verdict-badge" class="score-badge">—</span>
-            </div>
-            <div id="guard-output" class="lab-output"></div>
-          </div>
+          <p>I spent 14 months as a Solutions Architect at Leucine AI. Now I’m studying for an M.Eng. in AI at Hochschule RheinMain and looking for a <strong>Werkstudent role</strong>.</p>
+          <p class="links">
+            <a class="button" href="mailto:akashscherian@gmail.com">Email me</a>
+            <a href="https://github.com/akashscherian">GitHub</a>
+            <a href="https://www.linkedin.com/in/akash-s-cherian-a119b2118">LinkedIn</a>
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE & EDUCATION -->
-    <section id="experience" class="section container reveal">
-      <div class="section-head">
-        <span class="eyebrow">03 / Experience &amp; Education</span>
-        <h2>Proven Delivery Under Pressure</h2>
-      </div>
-
-      <div class="two-col">
-        <div class="exp-panel spotlight-card">
-          <div class="exp-tabs" role="tablist" aria-label="Select work experience">
-            <button class="exp-tab active" data-exp="leucine" type="button">
-              <strong>Leucine AI</strong>
-              <span>Solutions Architect · 2025–2026</span>
-            </button>
-            <button class="exp-tab" data-exp="techm" type="button">
-              <strong>Tech Mahindra</strong>
-              <span>IT Intern · 2024–2025</span>
-            </button>
-          </div>
-
-          <div id="exp-leucine" class="exp-body">
-            <div class="timeline-meta">
-              <span class="role-badge">07/2025 – 09/2026</span>
-              <span class="location-tag">Bengaluru, India · US &amp; India Client Sites</span>
-            </div>
-            <h4>Solutions Architect, Solutions Engineering</h4>
-            <p class="org">Software replacing paper records in GMP pharmaceutical plants</p>
-            <ul class="bullet-list">
-              <li>Owned the US pharma site rollout end-to-end from discovery calls to go-live, delivering full agreed scope.</li>
-              <li>Managed day-to-day execution on the India site alongside client QA, production, engineering, and IT teams.</li>
-              <li>Digitized <strong>300+ paper logbooks</strong> (batch records, cleaning logs) onto the no-code platform.</li>
-              <li>Built e-logs with the in-house AI tool, rewriting prompts until client QA accepted the output.</li>
-              <li>Configured <strong>21 CFR Part 11 controls</strong> (audit trails, e-signatures, user roles, approval steps).</li>
-              <li>Built an internal automation tool reducing validation narration from <strong>3–4 hours to seconds</strong> (still in team use).</li>
-              <li>Ran UAT and OQ/PQ tests, tracked every defect to closure, and trained <strong>20+ operators and QA staff</strong> on the shop floor.</li>
-            </ul>
-          </div>
-
-          <div id="exp-techm" class="exp-body" hidden>
-            <div class="timeline-meta">
-              <span class="role-badge">10/2024 – 06/2025</span>
-              <span class="location-tag">Remote, India · Part-time (Final Year)</span>
-            </div>
-            <h4>IT Intern, Insurance</h4>
-            <p class="org">Data validation, ETL verification &amp; API testing</p>
-            <ul class="bullet-list">
-              <li>Performed daily <strong>SQL reconciliation checks</strong> on an insurance platform’s production data, investigating and escalating discrepancies.</li>
-              <li>Supported <strong>ETL validation in Pentaho</strong> to verify data integrity across pipeline stages.</li>
-              <li>Tested <strong>REST API responses</strong> against source database records to catch mapping and payload bugs.</li>
-            </ul>
-          </div>
+    <section class="game" aria-labelledby="game-title">
+      <div class="wrap game-grid">
+        <div class="game-head">
+          <h2 id="game-title">Find five mistakes</h2>
+          <p>In a pharma plant, one bad entry can hold up a whole batch. This made-up record has five. Click the ones that look wrong.</p>
         </div>
 
-        <div class="edu-stack">
-          <article class="card compact spotlight-card">
-            <div class="timeline-meta">
-              <span class="role-badge">10/2026 – Present</span>
-              <span class="location-tag">Rüsselsheim am Main, Germany</span>
-            </div>
-            <h4>Master of Engineering — Artificial Intelligence &amp; Advanced IT</h4>
-            <p class="org">Hochschule RheinMain</p>
-            <p class="muted">Focus on applied ML systems, AI engineering, and production integration.</p>
-          </article>
+        <div class="paper" id="paper">
+          <div class="paper-head">
+            <strong>Batch record</strong>
+            <span>B-2026-041</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th scope="col">Step</th><th scope="col">Result</th><th scope="col">Time</th><th scope="col">Operator</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1. Clean the line <small>must be clean</small></th>
+                <td><button type="button">clean</button></td>
+                <td><button type="button">08:05</button></td>
+                <td><button type="button">OP-114</button></td>
+              </tr>
+              <tr>
+                <th scope="row">2. Weigh powder <small>39.5 to 40.5 kg</small></th>
+                <td><button type="button">40.2</button></td>
+                <td><button type="button">08:20</button></td>
+                <td><button type="button">OP-114</button></td>
+              </tr>
+              <tr>
+                <th scope="row">3. Measure pH <small>6.5 to 7.5</small></th>
+                <td><button type="button" data-mistake="ph">8.4</button></td>
+                <td><button type="button">08:45</button></td>
+                <td><button type="button">OP-114</button></td>
+              </tr>
+              <tr>
+                <th scope="row">4. Mix <small>40 to 50 rpm</small></th>
+                <td><button type="button">45</button></td>
+                <td><button type="button" data-mistake="time">08:10</button></td>
+                <td><button type="button">OP-207</button></td>
+              </tr>
+              <tr>
+                <th scope="row">5. Dry <small>55 to 65 °C</small></th>
+                <td><button type="button">60</button></td>
+                <td><button type="button">09:30</button></td>
+                <td><button type="button" data-mistake="operator" aria-label="empty">&nbsp;</button></td>
+              </tr>
+              <tr>
+                <th scope="row">6. Test moisture <small>3.0 % or less</small></th>
+                <td><button type="button" data-mistake="overwrite"><s>3.4</s><span class="vh"> crossed out, changed to</span> 2.1</button></td>
+                <td><button type="button">10:05</button></td>
+                <td><button type="button">OP-207</button></td>
+              </tr>
+              <tr class="approval">
+                <th scope="row">QA approval</th>
+                <td><button type="button">approved</button></td>
+                <td><button type="button" data-mistake="approval">09:50</button></td>
+                <td><button type="button">QA-012</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="stamp" id="stamp" aria-hidden="true">Rejected</div>
+        </div>
 
-          <article class="card compact spotlight-card">
-            <div class="timeline-meta">
-              <span class="role-badge">12/2021 – 08/2025</span>
-              <span class="location-tag">Bengaluru, India</span>
-            </div>
-            <h4>Bachelor of Engineering — Information Science &amp; Engineering</h4>
-            <p class="org">New Horizon College of Engineering · CGPA 9.10/10 (Distinction)</p>
-            <p class="muted">Co-authored IEEE Xplore paper for Agri-Bot (ML model &amp; web dashboard).</p>
-          </article>
-
-          <article class="card compact spotlight-card">
-            <h4>Core Technical Stack</h4>
-            <div class="tech-tags">
-              <span>Python</span><span>Flask</span><span>SQL</span><span>REST APIs</span>
-              <span>Pentaho ETL</span><span>scikit-learn</span><span>TensorFlow</span><span>Scapy</span>
-              <span>Streamlit</span><span>21 CFR Part 11</span><span>ALCOA+</span><span>OQ/PQ</span>
-            </div>
-          </article>
+        <div class="log">
+          <p class="log-status" id="status" role="status">0 of 5 found</p>
+          <ol id="findings"><li></li><li></li><li></li><li></li><li></li></ol>
+          <p class="log-end" id="game-end" hidden>
+            <a href="https://github.com/akashscherian/pharma-data-integrity-audit">PharmAudit</a>, my main project, runs checks like these on whole files at once.
+          </p>
+          <button class="text-button" id="game-action" type="button">Show me</button>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section container reveal">
-      <div class="section-head row-between">
-        <div>
-          <span class="eyebrow">04 / Selected Repositories</span>
-          <h2>Projects &amp; Architecture Case Studies</h2>
-          <p>Curated repositories aligned with AI engineering, compliance, and security.</p>
-        </div>
-        <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
-          <button class="filter-btn active" data-filter="all" type="button">All (5)</button>
-          <button class="filter-btn" data-filter="ai" type="button">AI &amp; Compliance</button>
-          <button class="filter-btn" data-filter="security" type="button">Security</button>
-          <button class="filter-btn" data-filter="embedded" type="button">IoT / CV</button>
-        </div>
+    <section class="wrap row" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Work</h2>
+      <div class="entries">
+        <article>
+          <header><h3>Solutions Architect, Leucine AI</h3><p>July 2025 to September 2026, Bengaluru</p></header>
+          <p>Leucine replaces paper records in pharma plants with software. I took a US site from the first call to go-live and ran daily delivery at a site in India.</p>
+          <ul>
+            <li>Moved more than 300 paper logbooks onto the platform</li>
+            <li>Built a tool that cut validation write-ups from 3–4 hours to seconds</li>
+            <li>Set up audit trails, e-signatures and user roles for 21 CFR Part 11</li>
+            <li>Ran UAT and OQ/PQ tests and trained more than 20 operators and QA staff</li>
+          </ul>
+        </article>
+        <article>
+          <header><h3>IT Intern, Tech Mahindra</h3><p>October 2024 to June 2025, remote, part-time</p></header>
+          <p>Checked an insurance platform’s production data every day with SQL, tested its REST APIs and verified Pentaho ETL runs.</p>
+        </article>
+        <article>
+          <header><h3>M.Eng. Artificial Intelligence and Advanced IT</h3><p>Since October 2026, Hochschule RheinMain</p></header>
+        </article>
+        <article>
+          <header><h3>B.E. Information Science and Engineering</h3><p>2021 to 2025, New Horizon College of Engineering, Bengaluru</p></header>
+          <p>Graduated with distinction, CGPA 9.10 out of 10.</p>
+        </article>
       </div>
+    </section>
 
-      <div class="projects-grid">
-        <article class="project-card spotlight-card featured-span" data-category="ai security">
-          <div class="project-top">
-            <span class="project-badge">Flagship · CV Project</span>
-            <span class="lang-pill">Python · Flask · scikit-learn</span>
-          </div>
-          <h3>PharmAudit — 21 CFR Part 11 Data Integrity Toolkit</h3>
-          <p>
-            Full-stack pharmaceutical batch-record audit platform validating CSV, Excel, scanned PDFs, and handwritten
-            forms against 14 YAML-driven ALCOA+ rules, paired with Isolation Forest ML anomaly detection and dark-theme
-            interactive reporting.
-          </p>
-          <div class="tech-tags">
-            <span>21 CFR Part 11</span><span>Isolation Forest</span><span>Claude / GPT-4o</span><span>PyYAML</span><span>SQLite</span><span>pytest</span>
-          </div>
-          <div class="project-actions">
-            <button class="btn btn-sm btn-primary open-modal" data-project="pharmaudit" type="button">Architecture &amp; Trade-offs</button>
-            <a href="https://github.com/akashscherian/pharma-data-integrity-audit" target="_blank" rel="noopener" class="btn btn-sm btn-outline">View on GitHub ↗</a>
-          </div>
-        </article>
-
-        <article class="project-card spotlight-card" data-category="ai embedded">
-          <div class="project-top">
-            <span class="project-badge">IEEE Xplore Co-Author</span>
-            <span class="lang-pill">Python · TensorFlow</span>
-          </div>
-          <h3>AgriBot 2.0 — Autonomous Plant Health &amp; Irrigation</h3>
-          <p>
-            Raspberry Pi agricultural robot combining live OpenCV streaming, GPIO motor &amp; relay irrigation control,
-            and a dual-port Flask server running a custom CNN leaf disease classifier (87% validation accuracy).
-          </p>
-          <div class="tech-tags">
-            <span>CNN</span><span>Flask (8080/8088)</span><span>OpenCV</span><span>RPi.GPIO</span>
-          </div>
-          <div class="project-actions">
-            <button class="btn btn-sm btn-outline open-modal" data-project="agribot" type="button">Architecture &amp; Trade-offs</button>
-            <a href="https://github.com/akashscherian/AgriBot2.0" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">GitHub ↗</a>
-          </div>
-        </article>
-
-        <article class="project-card spotlight-card" data-category="security">
-          <div class="project-top">
-            <span class="project-badge">Network Security</span>
-            <span class="lang-pill">Python · Scapy</span>
-          </div>
+    <section class="wrap row" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="entries">
+        <a class="project" href="https://github.com/akashscherian/pharma-data-integrity-audit">
+          <h3>PharmAudit</h3>
+          <p>Upload a batch record as a spreadsheet, PDF or photo. It checks 14 data integrity rules, flags unusual measurements and explains every problem in a report.</p>
+          <p class="stack">Python, Flask, scikit-learn, SQLite, Claude and GPT-4o</p>
+        </a>
+        <a class="project" href="https://github.com/akashscherian/AgriBot2.0">
+          <h3>AgriBot 2.0</h3>
+          <p>A Raspberry Pi robot that spots leaf disease and waters dry soil. My bachelor’s team project: I worked on the ML model and web dashboard, and co-authored the IEEE paper.</p>
+          <p class="stack">Python, TensorFlow, OpenCV, Flask, Raspberry Pi</p>
+        </a>
+        <a class="project" href="https://github.com/akashscherian/Network-Packet-Analyzer">
           <h3>Network Packet Analyzer</h3>
-          <p>
-            Real-time network traffic capture and inspection app with protocol filtering, Plotly traffic dashboards,
-            suspicious pattern &amp; unencrypted traffic detection, `.pcap` export, and a root-free Demo Mode.
-          </p>
-          <div class="tech-tags">
-            <span>Scapy</span><span>Streamlit</span><span>Plotly</span><span>PCAP Export</span>
-          </div>
-          <div class="project-actions">
-            <button class="btn btn-sm btn-outline open-modal" data-project="packet" type="button">Architecture &amp; Trade-offs</button>
-            <a href="https://github.com/akashscherian/Network-Packet-Analyzer" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">GitHub ↗</a>
-          </div>
-        </article>
-
-        <article class="project-card spotlight-card" data-category="ai">
-          <div class="project-top">
-            <span class="project-badge">Applied ML</span>
-            <span class="lang-pill">Python · Keras</span>
-          </div>
-          <h3>Skin Disease Prediction + Telegram Bot</h3>
-          <p>
-            DermaNet CNN classifier paired with an async Telegram bot interface for real-time image upload, tensor
-            preprocessing, and disease inference.
-          </p>
-          <div class="tech-tags">
-            <span>TensorFlow</span><span>DermaNet</span><span>python-telegram-bot</span>
-          </div>
-          <div class="project-actions">
-            <button class="btn btn-sm btn-outline open-modal" data-project="skin" type="button">Architecture &amp; Trade-offs</button>
-            <a href="https://github.com/akashscherian/Skin-disease-Prediction" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">GitHub ↗</a>
-          </div>
-        </article>
-
-        <article class="project-card spotlight-card" data-category="security">
-          <div class="project-top">
-            <span class="project-badge">Applied Cryptography</span>
-            <span class="lang-pill">JavaScript · Node.js</span>
-          </div>
-          <h3>Shamir’s Secret Sharing Solver</h3>
-          <p>
-            Zero-dependency Node.js solver that decodes multi-base polynomial shares from JSON and recovers the secret
-            constant term via Lagrange interpolation.
-          </p>
-          <div class="tech-tags">
-            <span>Cryptography</span><span>Lagrange Interpolation</span><span>Node.js</span>
-          </div>
-          <div class="project-actions">
-            <button class="btn btn-sm btn-outline open-modal" data-project="lagrange" type="button">Architecture &amp; Trade-offs</button>
-            <a href="https://github.com/akashscherian/Lagrange-Interpolation-Secret-Sharing-Solver" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">GitHub ↗</a>
-          </div>
-        </article>
+          <p>A dashboard that shows network traffic live and flags possible port scans. Its demo mode uses simulated traffic, so it runs without admin rights.</p>
+          <p class="stack">Python, Scapy, Streamlit, Plotly</p>
+        </a>
+        <p class="next">Building now: AP Guard, which matches invoices to purchase orders and flags duplicates.</p>
       </div>
     </section>
 
-    <!-- ROADMAP: FDE + CYBERSECURITY BUILDS -->
-    <section id="roadmap" class="section container reveal">
-      <div class="section-head">
-        <span class="eyebrow">05 / Engineering Roadmap</span>
-        <h2>Active FDE &amp; Cybersecurity Builds</h2>
-        <p>Focused on enterprise failure modes: AI guardrails, messy security telemetry, and reproducible evaluation suites.</p>
-      </div>
-
-      <div class="cards-3">
-        <article class="card blueprint spotlight-card">
-          <div class="card-tag">Next Build · AI Security</div>
-          <h3>LLM Guardrail &amp; Audit Proxy</h3>
-          <p>
-            FastAPI reverse proxy intercepting prompts and outputs for OWASP LLM prompt injection, PII/PHI redaction,
-            and tamper-evident compliance audit logging with red-team eval benchmarks.
-          </p>
-          <p class="blueprint-meta">FastAPI · Docker · Red-Team Evals · Hash-Chained Logs</p>
-        </article>
-
-        <article class="card blueprint spotlight-card">
-          <div class="card-tag">Next Build · SecOps + FDE</div>
-          <h3>Security &amp; GRC Triage Copilot</h3>
-          <p>
-            Normalizes noisy scanner/SIEM JSON (Trivy, Wazuh alerts) into SQLite and runs structured LLM triage with
-            deterministic severity checks and control mapping.
-          </p>
-          <p class="blueprint-meta">Python · SQLite · Structured JSON · Streamlit</p>
-        </article>
-
-        <article class="card blueprint spotlight-card">
-          <div class="card-tag">In Progress (Private Repo)</div>
-          <h3>AP Guard — Invoice &amp; PO Engine</h3>
-          <p>
-            Accounts-payable intelligence platform performing 3-way matching (invoice / purchase order / goods receipt),
-            duplicate detection, and explainable ML anomaly scoring.
-          </p>
-          <p class="blueprint-meta">Python · pandas · FastAPI · Isolation Forest</p>
-        </article>
+    <section class="wrap row place" aria-labelledby="place-title">
+      <h2 id="place-title">Based in Rüsselsheim am Main</h2>
+      <div class="place-grid">
+        <svg class="map" viewBox="-6 -6 292 402" role="img" aria-label="Dotted map of Germany with Rüsselsheim am Main marked, in the west between Mainz and Frankfurt">
+          <path class="map-dots" d="M100 17h0M110 17h0M120 17h0M130 17h0M105 26h0M115 26h0M125 26h0M235 26h0M245 26h0M100 35h0M110 35h0M120 35h0M130 35h0M140 35h0M210 35h0M240 35h0M105 43h0M115 43h0M125 43h0M135 43h0M145 43h0M155 43h0M165 43h0M205 43h0M215 43h0M225 43h0M110 52h0M120 52h0M130 52h0M140 52h0M150 52h0M190 52h0M200 52h0M210 52h0M220 52h0M230 52h0M240 52h0M250 52h0M115 61h0M125 61h0M135 61h0M145 61h0M155 61h0M165 61h0M175 61h0M185 61h0M195 61h0M205 61h0M215 61h0M225 61h0M235 61h0M245 61h0M255 61h0M90 69h0M100 69h0M110 69h0M120 69h0M130 69h0M140 69h0M150 69h0M160 69h0M170 69h0M180 69h0M190 69h0M200 69h0M210 69h0M220 69h0M230 69h0M240 69h0M250 69h0M260 69h0M45 78h0M55 78h0M65 78h0M85 78h0M95 78h0M105 78h0M115 78h0M125 78h0M135 78h0M145 78h0M155 78h0M165 78h0M175 78h0M185 78h0M195 78h0M205 78h0M215 78h0M225 78h0M235 78h0M245 78h0M255 78h0M265 78h0M40 87h0M50 87h0M60 87h0M70 87h0M80 87h0M90 87h0M100 87h0M110 87h0M120 87h0M130 87h0M140 87h0M150 87h0M160 87h0M170 87h0M180 87h0M190 87h0M200 87h0M210 87h0M220 87h0M230 87h0M240 87h0M250 87h0M260 87h0M45 95h0M55 95h0M65 95h0M75 95h0M85 95h0M95 95h0M105 95h0M115 95h0M125 95h0M135 95h0M145 95h0M155 95h0M165 95h0M175 95h0M185 95h0M195 95h0M205 95h0M215 95h0M225 95h0M235 95h0M245 95h0M255 95h0M265 95h0M50 104h0M60 104h0M70 104h0M80 104h0M90 104h0M100 104h0M110 104h0M120 104h0M130 104h0M140 104h0M150 104h0M160 104h0M170 104h0M180 104h0M190 104h0M200 104h0M210 104h0M220 104h0M230 104h0M240 104h0M250 104h0M260 104h0M45 113h0M55 113h0M65 113h0M75 113h0M85 113h0M95 113h0M105 113h0M115 113h0M125 113h0M135 113h0M145 113h0M155 113h0M165 113h0M175 113h0M185 113h0M195 113h0M205 113h0M215 113h0M225 113h0M235 113h0M245 113h0M255 113h0M40 121h0M50 121h0M60 121h0M70 121h0M80 121h0M90 121h0M100 121h0M110 121h0M120 121h0M130 121h0M140 121h0M150 121h0M160 121h0M170 121h0M180 121h0M190 121h0M200 121h0M210 121h0M220 121h0M230 121h0M240 121h0M250 121h0M260 121h0M270 121h0M35 130h0M45 130h0M55 130h0M65 130h0M75 130h0M85 130h0M95 130h0M105 130h0M115 130h0M125 130h0M135 130h0M145 130h0M155 130h0M165 130h0M175 130h0M185 130h0M195 130h0M205 130h0M215 130h0M225 130h0M235 130h0M245 130h0M255 130h0M265 130h0M275 130h0M40 139h0M50 139h0M60 139h0M70 139h0M80 139h0M90 139h0M100 139h0M110 139h0M120 139h0M130 139h0M140 139h0M150 139h0M160 139h0M170 139h0M180 139h0M190 139h0M200 139h0M210 139h0M220 139h0M230 139h0M240 139h0M250 139h0M260 139h0M270 139h0M35 147h0M45 147h0M55 147h0M65 147h0M75 147h0M85 147h0M95 147h0M105 147h0M115 147h0M125 147h0M135 147h0M145 147h0M155 147h0M165 147h0M175 147h0M185 147h0M195 147h0M205 147h0M215 147h0M225 147h0M235 147h0M245 147h0M255 147h0M265 147h0M275 147h0M40 156h0M50 156h0M60 156h0M70 156h0M80 156h0M90 156h0M100 156h0M110 156h0M120 156h0M130 156h0M140 156h0M150 156h0M160 156h0M170 156h0M180 156h0M190 156h0M200 156h0M210 156h0M220 156h0M230 156h0M240 156h0M250 156h0M260 156h0M270 156h0M5 165h0M15 165h0M25 165h0M35 165h0M45 165h0M55 165h0M65 165h0M75 165h0M85 165h0M95 165h0M105 165h0M115 165h0M125 165h0M135 165h0M145 165h0M155 165h0M165 165h0M175 165h0M185 165h0M195 165h0M205 165h0M215 165h0M225 165h0M235 165h0M245 165h0M255 165h0M265 165h0M275 165h0M10 173h0M20 173h0M30 173h0M40 173h0M50 173h0M60 173h0M70 173h0M80 173h0M90 173h0M100 173h0M110 173h0M120 173h0M130 173h0M140 173h0M150 173h0M160 173h0M170 173h0M180 173h0M190 173h0M200 173h0M210 173h0M220 173h0M230 173h0M240 173h0M250 173h0M260 173h0M270 173h0M280 173h0M15 182h0M25 182h0M35 182h0M45 182h0M55 182h0M65 182h0M75 182h0M85 182h0M95 182h0M105 182h0M115 182h0M125 182h0M135 182h0M145 182h0M155 182h0M165 182h0M175 182h0M185 182h0M195 182h0M205 182h0M215 182h0M225 182h0M235 182h0M245 182h0M255 182h0M265 182h0M275 182h0M285 182h0M20 191h0M30 191h0M40 191h0M50 191h0M60 191h0M70 191h0M80 191h0M90 191h0M100 191h0M110 191h0M120 191h0M130 191h0M140 191h0M150 191h0M160 191h0M170 191h0M180 191h0M190 191h0M200 191h0M210 191h0M220 191h0M230 191h0M240 191h0M250 191h0M260 191h0M270 191h0M280 191h0M15 199h0M25 199h0M35 199h0M45 199h0M55 199h0M65 199h0M75 199h0M85 199h0M95 199h0M105 199h0M115 199h0M125 199h0M135 199h0M145 199h0M155 199h0M165 199h0M175 199h0M185 199h0M195 199h0M205 199h0M215 199h0M225 199h0M235 199h0M245 199h0M255 199h0M265 199h0M275 199h0M285 199h0M10 208h0M20 208h0M30 208h0M40 208h0M50 208h0M60 208h0M70 208h0M80 208h0M90 208h0M100 208h0M110 208h0M120 208h0M130 208h0M140 208h0M150 208h0M160 208h0M170 208h0M180 208h0M190 208h0M200 208h0M210 208h0M220 208h0M230 208h0M240 208h0M250 208h0M260 208h0M280 208h0M15 217h0M25 217h0M35 217h0M45 217h0M55 217h0M65 217h0M75 217h0M85 217h0M95 217h0M105 217h0M115 217h0M125 217h0M135 217h0M145 217h0M155 217h0M165 217h0M175 217h0M185 217h0M195 217h0M205 217h0M215 217h0M225 217h0M235 217h0M245 217h0M20 225h0M30 225h0M40 225h0M50 225h0M60 225h0M70 225h0M80 225h0M90 225h0M100 225h0M110 225h0M120 225h0M130 225h0M140 225h0M150 225h0M160 225h0M170 225h0M180 225h0M190 225h0M200 225h0M210 225h0M220 225h0M230 225h0M25 234h0M35 234h0M45 234h0M55 234h0M65 234h0M75 234h0M85 234h0M95 234h0M105 234h0M115 234h0M125 234h0M135 234h0M145 234h0M155 234h0M165 234h0M175 234h0M185 234h0M195 234h0M205 234h0M215 234h0M225 234h0M20 242h0M30 242h0M40 242h0M50 242h0M60 242h0M70 242h0M80 242h0M90 242h0M100 242h0M110 242h0M120 242h0M130 242h0M140 242h0M150 242h0M160 242h0M170 242h0M180 242h0M190 242h0M15 251h0M25 251h0M35 251h0M45 251h0M55 251h0M65 251h0M75 251h0M85 251h0M95 251h0M105 251h0M115 251h0M125 251h0M135 251h0M145 251h0M155 251h0M165 251h0M175 251h0M185 251h0M195 251h0M20 260h0M30 260h0M40 260h0M50 260h0M60 260h0M70 260h0M80 260h0M90 260h0M100 260h0M110 260h0M120 260h0M130 260h0M140 260h0M150 260h0M160 260h0M170 260h0M180 260h0M190 260h0M200 260h0M210 260h0M25 268h0M35 268h0M45 268h0M55 268h0M65 268h0M75 268h0M85 268h0M95 268h0M105 268h0M115 268h0M125 268h0M135 268h0M145 268h0M155 268h0M165 268h0M175 268h0M185 268h0M195 268h0M205 268h0M20 277h0M30 277h0M40 277h0M50 277h0M60 277h0M70 277h0M80 277h0M90 277h0M100 277h0M110 277h0M120 277h0M130 277h0M140 277h0M150 277h0M160 277h0M170 277h0M180 277h0M190 277h0M200 277h0M210 277h0M25 286h0M35 286h0M45 286h0M55 286h0M65 286h0M75 286h0M85 286h0M95 286h0M105 286h0M115 286h0M125 286h0M135 286h0M145 286h0M155 286h0M165 286h0M175 286h0M185 286h0M195 286h0M205 286h0M215 286h0M30 294h0M40 294h0M50 294h0M60 294h0M70 294h0M80 294h0M90 294h0M100 294h0M110 294h0M120 294h0M130 294h0M140 294h0M150 294h0M160 294h0M170 294h0M180 294h0M190 294h0M200 294h0M210 294h0M220 294h0M65 303h0M75 303h0M85 303h0M95 303h0M105 303h0M115 303h0M125 303h0M135 303h0M145 303h0M155 303h0M165 303h0M175 303h0M185 303h0M195 303h0M205 303h0M215 303h0M225 303h0M235 303h0M80 312h0M90 312h0M100 312h0M110 312h0M120 312h0M130 312h0M140 312h0M150 312h0M160 312h0M170 312h0M180 312h0M190 312h0M200 312h0M210 312h0M220 312h0M230 312h0M240 312h0M75 320h0M85 320h0M95 320h0M105 320h0M115 320h0M125 320h0M135 320h0M145 320h0M155 320h0M165 320h0M175 320h0M185 320h0M195 320h0M205 320h0M215 320h0M225 320h0M235 320h0M245 320h0M70 329h0M80 329h0M90 329h0M100 329h0M110 329h0M120 329h0M130 329h0M140 329h0M150 329h0M160 329h0M170 329h0M180 329h0M190 329h0M200 329h0M210 329h0M220 329h0M230 329h0M65 338h0M75 338h0M85 338h0M95 338h0M105 338h0M115 338h0M125 338h0M135 338h0M145 338h0M155 338h0M165 338h0M175 338h0M185 338h0M195 338h0M205 338h0M215 338h0M225 338h0M235 338h0M60 346h0M70 346h0M80 346h0M90 346h0M100 346h0M110 346h0M120 346h0M130 346h0M140 346h0M150 346h0M160 346h0M170 346h0M180 346h0M190 346h0M200 346h0M210 346h0M220 346h0M65 355h0M75 355h0M85 355h0M95 355h0M105 355h0M115 355h0M125 355h0M135 355h0M145 355h0M155 355h0M165 355h0M175 355h0M185 355h0M195 355h0M205 355h0M215 355h0M60 364h0M70 364h0M80 364h0M90 364h0M100 364h0M110 364h0M120 364h0M130 364h0M140 364h0M150 364h0M160 364h0M170 364h0M180 364h0M190 364h0M200 364h0M210 364h0M220 364h0M55 372h0M65 372h0M75 372h0M85 372h0M115 372h0M125 372h0M135 372h0M145 372h0M155 372h0M165 372h0M175 372h0M185 372h0M195 372h0M225 372h0M140 381h0M160 381h0M170 381h0"/>
+          <circle class="map-ping" cx="82" cy="255" r="9"/>
+          <circle class="map-pin" cx="82" cy="255" r="9"/>
+        </svg>
+        <dl>
+          <div><dt>Local time</dt><dd id="clock">Same as Berlin</dd></div>
+          <div><dt>Near</dt><dd>Mainz, Frankfurt, Wiesbaden and Darmstadt</dd></div>
+          <div><dt>Hours</dt><dd>20 a week in semester, full-time in breaks</dd></div>
+          <div><dt>Start</dt><dd>Available now</dd></div>
+          <div><dt>Languages</dt><dd>English C1. <span lang="de">Deutsch A1, ich lerne noch.</span></dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section container reveal">
-      <div class="contact-box spotlight-card">
-        <div>
-          <span class="eyebrow">06 / Get In Touch</span>
-          <h2>Ready for Werkstudent Impact in Germany</h2>
-          <p>
-            Based in <strong>Rüsselsheim am Main</strong> (Rhein-Main / Frankfurt area) and available immediately for
-            <strong>Werkstudent roles</strong> in Solutions Engineering, Forward Deployed Engineering, AI, or Security.
-          </p>
-        </div>
-        <div class="contact-links">
-          <a href="mailto:akashscherian@gmail.com" class="btn btn-primary">akashscherian@gmail.com</a>
-          <a href="tel:+4917634221098" class="btn btn-outline">+49 176 34221098</a>
-          <a href="https://www.linkedin.com/in/akash-s-cherian-a119b2118" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
-          <a href="https://github.com/akashscherian" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
-        </div>
-      </div>
+    <section class="wrap contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Looking for a Werkstudent?</h2>
+      <a class="email" href="mailto:akashscherian@gmail.com">akashscherian<wbr>@gmail.com</a>
+      <p class="links">
+        <button class="text-button" id="copy" type="button">Copy email</button>
+        <a href="https://www.linkedin.com/in/akash-s-cherian-a119b2118">LinkedIn</a>
+        <a href="https://github.com/akashscherian">GitHub</a>
+      </p>
     </section>
   </main>
-
-  <footer class="site-footer container">
-    <span>© <span id="year"></span> Akash Suresh Cherian · Rüsselsheim am Main, Germany</span>
-    <span>Press <kbd>⌘K</kbd> anywhere for quick navigation</span>
-  </footer>
-
-  <!-- PROJECT CASE-STUDY MODAL -->
-  <div id="project-modal" class="modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-backdrop" data-close="true"></div>
-    <div class="modal-panel">
-      <div class="modal-header">
-        <div>
-          <span id="modal-tag" class="project-badge"></span>
-          <h3 id="modal-title"></h3>
-        </div>
-        <button id="modal-close" class="icon-btn" type="button" aria-label="Close modal">✕</button>
-      </div>
-      <div id="modal-body" class="modal-body"></div>
-      <div class="modal-footer">
-        <a id="modal-link" href="#" target="_blank" rel="noopener" class="btn btn-primary">Open Repository on GitHub ↗</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- COMMAND PALETTE (⌘K) -->
-  <div id="cmd-palette" class="modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command palette">
-    <div class="modal-backdrop" data-cmd-close="true"></div>
-    <div class="cmd-panel">
-      <div class="cmd-input-wrap">
-        <span class="cmd-search-icon" aria-hidden="true">⌘</span>
-        <input id="cmd-input" type="text" placeholder="Type a command, project, or section..." autocomplete="off" />
-        <button id="cmd-close" class="icon-btn" type="button" aria-label="Close command palette">✕</button>
-      </div>
-      <ul id="cmd-list" class="cmd-list" role="listbox"></ul>
-    </div>
-  </div>
-
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden>Copied to clipboard</div>
 
   <script src="script.js"></script>
 </body>

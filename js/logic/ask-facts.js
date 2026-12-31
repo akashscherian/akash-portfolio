@@ -94,7 +94,7 @@ export const FACTS = [
   {
     id: "tool",
     title: "A tool I built at work",
-    text: "At Leucine I built a web tool in React and Python, hosted on Vercel. It writes validation test explanations in seconds instead of 3 to 4 hours.",
+    text: "At Leucine I built a web tool in React and Python with AI coding tools, hosted on Vercel. It writes validation test explanations in seconds instead of 3 to 4 hours.",
     href: "#work",
     also: "automated, automation, automate, save time, frontend",
   },
@@ -157,7 +157,7 @@ export const FACTS = [
   {
     id: "aicode",
     title: "How I use AI to code",
-    text: "I use AI coding tools such as Claude Code a lot, and I say so. I built PharmAudit and this website with them, and AI wrote all the code of Network Packet Analyzer.",
+    text: "I use AI coding tools such as Claude Code a lot, and I say so. I built PharmAudit, this website and my web tool at Leucine with them, and AI wrote all the code of Network Packet Analyzer.",
     href: "#projects",
     also: "AI, code, write, Claude, this website, who made this website",
   },

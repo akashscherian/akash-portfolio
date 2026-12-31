@@ -75,7 +75,7 @@ h1 { font-size: clamp(3.1rem, 14.2vw, 11.25rem); line-height: 0.86; letter-spaci
 .lede { font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.1rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.015em; max-width: 22ch; text-wrap: balance; }
 .facts { margin-top: 0.75rem; }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
-.links a, .text-button { padding-block: 0.5rem; }
+.links a, .text-button { padding-block: 0.6rem; }
 .button { background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 650; padding: 0.75rem 1.35rem !important; border: 2px solid var(--fg); }
 .button:hover { background: var(--bg); color: var(--fg); }
 .text-button { background: none; border: 0; padding-inline: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
@@ -152,6 +152,7 @@ h1 { font-size: clamp(3.1rem, 14.2vw, 11.25rem); line-height: 0.86; letter-spaci
 .btn.is-main:hover:not(:disabled) { background: var(--bg); color: var(--fg); }
 .btn:disabled { border-color: var(--line); color: var(--soft); cursor: not-allowed; }
 .field { min-height: 2.75rem; padding: 0.5rem 0.75rem; background: var(--bg); color: var(--fg); border: 2px solid var(--fg); border-radius: 0; font: inherit; }
+.skip:focus-visible, .button:focus-visible, .btn:focus-visible { outline-color: var(--fg); }
 .field::placeholder { color: var(--soft); opacity: 1; }
 
 .place-grid { display: grid; gap: 2rem 3rem; align-items: center; }
@@ -183,7 +184,7 @@ dd { font-weight: 550; font-variant-numeric: tabular-nums; }
   .game-head { grid-column: 1 / -1; }
 }
 @media (max-width: 44rem) {
-  .top { flex-wrap: wrap; padding-bottom: 0.5rem; }
+  .top { flex-wrap: wrap; column-gap: 1rem; padding-bottom: 0.5rem; }
   .top nav { order: 3; width: 100%; justify-content: space-between; gap: 0.75rem; }
 }
 @media (max-width: 30rem) {

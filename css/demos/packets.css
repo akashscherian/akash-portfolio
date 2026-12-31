@@ -90,7 +90,7 @@
 @container (max-width: 19rem) {
   .packets-news { min-height: 12.2rem; }
   .packets-table { font-stretch: 62%; }
-  .packets-tank span { font-size: 0.68rem; }
+  .packets-tank span { font-size: 0.56rem; }
 }
 @container (min-width: 34rem) {
   .packets-tank span { font-size: 0.9rem; font-stretch: 75%; }

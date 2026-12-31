@@ -13,7 +13,10 @@ function setTheme(theme) {
   for (const demo of running) demo.api.theme?.();
 }
 
+// A second swap during the first one can freeze the tab, so it has to wait.
+let turning = null;
 invert.addEventListener("click", () => {
+  if (turning) return;
   const next = root.dataset.theme === "dark" ? "light" : "dark";
   try { localStorage.setItem("portfolio-theme", next); } catch { /* private mode */ }
 
@@ -25,7 +28,9 @@ invert.addEventListener("click", () => {
   const x = box.left + 10;
   const y = box.top + box.height / 2;
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  document.startViewTransition(() => setTheme(next)).ready.then(() => {
+  turning = document.startViewTransition(() => setTheme(next));
+  turning.finished.finally(() => { turning = null; });
+  turning.ready.then(() => {
     root.animate(
       { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
       { duration: 450, easing: "ease-out", pseudoElement: "::view-transition-new(root)" }
@@ -51,12 +56,23 @@ function update(demo) {
 }
 document.addEventListener("visibilitychange", () => running.forEach(update));
 
+/* Demos change height when they load. Until the visitor moves, keep the section
+   from a link such as #secret in place. */
+let goal = null;
+const aim = () => { goal = document.getElementById(location.hash.slice(1)); };
+for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+  addEventListener(type, () => { goal = null; }, { passive: true });
+}
+addEventListener("hashchange", aim);
+aim();
+
 async function load(el) {
   try {
     const { mount } = await import(`./demos/${el.dataset.demo}.js`);
     const api = (await mount(el, { reducedMotion })) ?? {};
     running.add({ el, api, visible: false, active: false });
     onScreen.observe(el);
+    goal?.scrollIntoView({ behavior: "instant" });
   } catch (error) {
     console.error(`Demo "${el.dataset.demo}" did not load`, error);
     const wait = el.querySelector(".stage-wait");
@@ -64,16 +80,8 @@ async function load(el) {
   }
 }
 
-/* Load every demo right away. They have their final height early, so links such
-   as #secret land in the right place, and none of them runs until it's visible. */
-let visitorMoved = false;
-for (const type of ["wheel", "touchmove", "keydown", "pointerdown"]) {
-  addEventListener(type, () => { visitorMoved = true; }, { once: true, passive: true });
-}
-Promise.all([...document.querySelectorAll("[data-demo]")].map(load)).then(() => {
-  const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-  if (target && !visitorMoved) target.scrollIntoView({ behavior: "instant" });
-});
+/* Load every demo right away, but none of them runs until it's visible. */
+document.querySelectorAll("[data-demo]").forEach(load);
 
 /* Find five mistakes */
 const MISTAKES = {
@@ -166,12 +174,14 @@ setInterval(tick, 5000);
 
 /* Copy email */
 const copy = document.getElementById("copy");
+let copyTimer = 0;
 copy.addEventListener("click", async () => {
+  clearTimeout(copyTimer);
   try {
     await navigator.clipboard.writeText("akashscherian@gmail.com");
     copy.textContent = "Copied";
   } catch {
     copy.textContent = "Could not copy, please select it above";
   }
-  setTimeout(() => { copy.textContent = "Copy email"; }, 2500);
+  copyTimer = setTimeout(() => { copy.textContent = "Copy email"; }, 2500);
 });

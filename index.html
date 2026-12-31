@@ -1,68 +1,188 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Akash Suresh Cherian, Werkstudent in AI and Solutions Engineering</title>
-  <meta name="description" content="M.Eng. AI student in Rüsselsheim am Main. Former Solutions Architect for pharma software. Looking for a Werkstudent role in the Rhine-Main area.">
+  <title>Akash Suresh Cherian, AI student and Werkstudent in software, data and AI</title>
+  <meta name="description" content="Master’s student in AI in Rüsselsheim am Main with 14 months in B2B software. Looking for a Werkstudent role in software, data or AI. Includes projects you can play with.">
   <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://akashscherian.github.io/akash-portfolio/">
   <meta property="og:title" content="Akash Suresh Cherian">
-  <meta property="og:description" content="I put AI to work in pharma factories, where every record has to be right. Looking for a Werkstudent role in the Rhine-Main area.">
+  <meta property="og:description" content="I turn messy paperwork into software people use. Looking for a Werkstudent role in software, data or AI. Four projects to play with.">
   <meta property="og:image" content="https://akashscherian.github.io/akash-portfolio/preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://akashscherian.github.io/akash-portfolio/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='white' stroke='black' stroke-width='2'/><path d='M16 1a15 15 0 0 1 0 30z'/></svg>">
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <script>
-    // Set the theme before the first paint so the page never flashes.
-    (() => {
-      let theme = null;
-      try { theme = localStorage.getItem("portfolio-theme"); } catch {}
-      if (theme !== "light" && theme !== "dark") {
-        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      }
-      document.documentElement.dataset.theme = theme;
-    })();
+    // Black by default. A saved choice is applied before the first paint so the page never flashes.
+    try {
+      const saved = localStorage.getItem("portfolio-theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch { /* storage blocked */ }
   </script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/demos/hero.css">
+  <link rel="stylesheet" href="css/demos/pharmaudit.css">
+  <link rel="stylesheet" href="css/demos/agribot.css">
+  <link rel="stylesheet" href="css/demos/packets.css">
+  <link rel="stylesheet" href="css/demos/secret.css">
+  <link rel="stylesheet" href="css/demos/ask.css">
+  <noscript><style>.stage, .stage-note, .game, .ask, .invert, #copy { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="wrap top">
+    <a class="brand" href="#main">Akash Suresh Cherian</a>
     <nav aria-label="Main">
       <a href="#work">Work</a>
       <a href="#projects">Projects</a>
+      <a href="#ask">Ask</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button id="invert" class="invert" type="button" aria-pressed="false">
+    <button id="invert" class="invert" type="button">
       <span class="invert-dot" aria-hidden="true"></span>Invert
     </button>
   </header>
 
   <main id="main">
-    <section class="wrap hero">
-      <h1 id="name"><span class="line">Akash Suresh</span> <span class="line">Cherian</span></h1>
-      <div class="intro">
-        <p class="lede">I put AI to work in pharma factories, where every record has to be right.</p>
-        <div>
-          <p>I spent 14 months as a Solutions Architect at Leucine AI. Now I’m studying for an M.Eng. in AI at Hochschule RheinMain and looking for a <strong>Werkstudent role</strong>.</p>
-          <p class="links">
-            <a class="button" href="mailto:akashscherian@gmail.com">Email me</a>
-            <a href="https://github.com/akashscherian">GitHub</a>
-            <a href="https://www.linkedin.com/in/akash-s-cherian-a119b2118">LinkedIn</a>
-          </p>
+    <section class="hero" aria-labelledby="name">
+      <div class="wrap">
+        <div class="hero-net" data-demo="hero">
+          <h1 id="name">Akash Suresh<br>Cherian</h1>
         </div>
+        <div class="intro">
+          <img class="portrait" src="photo.webp" width="400" height="400" alt="Portrait of Akash Suresh Cherian">
+          <p class="lede">I turn messy paperwork into software people use.</p>
+          <div>
+            <p>I’m a Master’s student in AI at Hochschule RheinMain. Before that, in 14 months as a Solutions Architect, I took a US customer from the first call to go-live, and built a tool that cut a 3–4 hour writing task to seconds. I’m looking for a <strong>Werkstudent role</strong> in software, data or AI, in any industry.</p>
+            <p class="facts">Available now, 20 hours a week in semester and full-time in breaks. English C1, German A1.</p>
+            <p class="links">
+              <a class="button" href="mailto:akashscherian@gmail.com">Email me</a>
+              <a href="Akash_Suresh_Cherian_CV.pdf">CV (PDF)</a>
+              <a href="https://github.com/akashscherian">GitHub</a>
+              <a href="https://www.linkedin.com/in/akash-s-cherian-a119b2118">LinkedIn</a>
+            </p>
+          </div>
+        </div>
+        <div class="hero-net-slot"></div>
       </div>
+    </section>
+
+    <section class="wrap row" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Work</h2>
+      <div class="entries">
+        <article>
+          <header><h3>Solutions Architect, Leucine AI</h3><p>July 2025 to September 2026, Bengaluru</p></header>
+          <p>Leucine makes software that replaces paper records in manufacturing plants. I took a US customer from the first call to go-live, delivered the full agreed scope, and was then given a second site in India.</p>
+          <ul>
+            <li>Built a web tool in React and Python that cut a 3–4 hour writing task to seconds</li>
+            <li>Rebuilt more than 500 paper logbooks as electronic logs on a no-code platform</li>
+            <li>Tested the US rollout with the customer until every defect was closed</li>
+            <li>Reworked an in-house AI tool’s prompts until the customer’s quality team accepted its output</li>
+            <li>Trained more than 20 users on site</li>
+          </ul>
+        </article>
+        <article>
+          <header><h3>IT Intern, Tech Mahindra</h3><p>October 2024 to June 2025, remote, part-time</p></header>
+          <p>Checked an insurance platform’s data every day with SQL, tested its REST APIs against the source records and validated some ETL runs in Pentaho.</p>
+        </article>
+        <article>
+          <header><h3>M.Eng. AI and Advanced Information Technologies</h3><p>Since October 2026, Hochschule RheinMain</p></header>
+          <p>Advanced Machine Learning and Cloud Technologies, with labs in GitLab CI/CD, Terraform and Docker. In a team project, still in progress, we’re trying to predict train delays from Deutsche Bahn data. I handle the data part.</p>
+        </article>
+        <article>
+          <header><h3>B.E. Information Science and Engineering</h3><p>2021 to 2025, New Horizon College of Engineering, Bengaluru</p></header>
+          <p>Graduated with distinction, CGPA 9.10 out of 10.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="wrap projects-head">
+        <h2 id="projects-title">Projects you can play with</h2>
+        <p>Each one has a small version that runs right here in your browser. I built this site with AI coding tools.</p>
+        <noscript><p>The demos need JavaScript, and it’s turned off in your browser. The code links work without it.</p></noscript>
+      </div>
+
+      <article class="project" id="pharmaudit" aria-labelledby="pharmaudit-title">
+        <header class="wrap project-head">
+          <h3 id="pharmaudit-title">PharmAudit</h3>
+          <div>
+            <p>Checks factory batch records from spreadsheets, PDFs or photos against 14 data integrity rules, flags unusual measurements and explains every problem in a report. I built it with AI coding tools.</p>
+            <p class="stack">Python, Flask, scikit-learn, SQLite, Claude and GPT-4o</p>
+            <p class="links">
+            <a href="https://github.com/akashscherian/pharma-data-integrity-audit">Code</a>
+            </p>
+          </div>
+        </header>
+        <div class="wrap">
+          <div class="stage" data-demo="pharmaudit" role="group" aria-label="PharmAudit demo"><p class="stage-wait">Loading the demo…</p></div>
+          <p class="stage-note">The same 14 rules, rewritten in JavaScript for this page. The data is made up. The full tool also reads PDFs and photos and looks for unusual measurements.</p>
+        </div>
+      </article>
+
+      <article class="project" id="agribot" aria-labelledby="agribot-title">
+        <header class="wrap project-head">
+          <h3 id="agribot-title">AgriBot 2.0</h3>
+          <div>
+            <p>A Raspberry Pi robot you drive around a field. It photographs leaves to spot disease, shows whether the soil is wet or dry, and waters plants when you press a button. It was my bachelor’s team project: I worked on the ML model and the web dashboard.</p>
+            <p class="stack">Python, TensorFlow, OpenCV, Flask, Raspberry Pi</p>
+            <p class="links">
+            <a href="https://github.com/akashscherian/AgriBot2.0">Code</a>
+            <a href="https://ieeexplore.ieee.org/document/10896026/">IEEE paper</a>
+            </p>
+          </div>
+        </header>
+        <div class="wrap">
+          <div class="stage" data-demo="agribot" role="group" aria-label="AgriBot simulation"><p class="stage-wait">Loading the demo…</p></div>
+          <p class="stage-note">A simulation with invented plants. The leaf results are set in advance; the real robot runs a neural network on camera photos.</p>
+        </div>
+      </article>
+
+      <article class="project" id="packets" aria-labelledby="packets-title">
+        <header class="wrap project-head">
+          <h3 id="packets-title">Network Packet Analyzer</h3>
+          <div>
+            <p>A dashboard that shows network traffic as it happens and warns about possible port scans. AI wrote all of the code.</p>
+            <p class="stack">Python, Scapy, Streamlit, Plotly</p>
+            <p class="links">
+            <a href="https://github.com/akashscherian/Network-Packet-Analyzer">Code</a>
+            </p>
+          </div>
+        </header>
+        <div class="wrap">
+          <div class="stage" data-demo="packets" role="group" aria-label="Network Packet Analyzer demo"><p class="stage-wait">Loading the demo…</p></div>
+          <p class="stage-note">All traffic here is simulated in your browser. Nothing on your network is read. The two warnings use the same limits as the Python version, counted over the last 10 seconds.</p>
+        </div>
+      </article>
+
+      <article class="project" id="secret" aria-labelledby="secret-title">
+        <header class="wrap project-head">
+          <h3 id="secret-title">Secret sharing</h3>
+          <div>
+            <p>Split a secret number into pieces so that a few people together can rebuild it, but fewer can’t pin it down. The trick is a curve: enough points on it give you the whole curve, and the secret is where it meets the left edge.</p>
+            <p class="stack">JavaScript, no libraries</p>
+            <p class="links">
+            <a href="https://github.com/akashscherian/Lagrange-Interpolation-Secret-Sharing-Solver">Code</a>
+            </p>
+          </div>
+        </header>
+        <div class="wrap">
+          <div class="stage" data-demo="secret" role="group" aria-label="Secret sharing demo"><p class="stage-wait">Loading the demo…</p></div>
+          <p class="stage-note">It uses the same exact arithmetic as the repo. It’s a learning project, not a security tool.</p>
+        </div>
+      </article>
+
     </section>
 
     <section class="game" aria-labelledby="game-title">
       <div class="wrap game-grid">
         <div class="game-head">
           <h2 id="game-title">Find five mistakes</h2>
-          <p>In a pharma plant, one bad entry can hold up a whole batch. This made-up record has five. Click the ones that look wrong.</p>
+          <p>This is the kind of paper record I helped replace. In a factory, one bad entry can hold up a whole batch. This one is made up, and it has five mistakes. Click the ones that look wrong.</p>
         </div>
 
         <div class="paper" id="paper">
@@ -126,60 +246,16 @@
           <p class="log-status" id="status" role="status">0 of 5 found</p>
           <ol id="findings"><li></li><li></li><li></li><li></li><li></li></ol>
           <p class="log-end" id="game-end" hidden>
-            <a href="https://github.com/akashscherian/pharma-data-integrity-audit">PharmAudit</a>, my main project, runs checks like these on whole files at once.
+            <a href="#pharmaudit">PharmAudit</a> runs checks like these on whole files at once.
           </p>
           <button class="text-button" id="game-action" type="button">Show me</button>
         </div>
       </div>
     </section>
 
-    <section class="wrap row" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Work</h2>
-      <div class="entries">
-        <article>
-          <header><h3>Solutions Architect, Leucine AI</h3><p>July 2025 to September 2026, Bengaluru</p></header>
-          <p>Leucine replaces paper records in pharma plants with software. I took a US site from the first call to go-live and ran daily delivery at a site in India.</p>
-          <ul>
-            <li>Moved more than 500 paper logbooks onto the platform</li>
-            <li>Built a tool that cut validation write-ups from 3–4 hours to seconds</li>
-            <li>Set up audit trails, e-signatures and user roles for 21 CFR Part 11</li>
-            <li>Ran UAT and OQ/PQ tests and trained more than 20 operators and QA staff</li>
-          </ul>
-        </article>
-        <article>
-          <header><h3>IT Intern, Tech Mahindra</h3><p>October 2024 to June 2025, remote, part-time</p></header>
-          <p>Checked an insurance platform’s production data every day with SQL, tested its REST APIs and verified Pentaho ETL runs.</p>
-        </article>
-        <article>
-          <header><h3>M.Eng. Artificial Intelligence and Advanced IT</h3><p>Since October 2026, Hochschule RheinMain</p></header>
-        </article>
-        <article>
-          <header><h3>B.E. Information Science and Engineering</h3><p>2021 to 2025, New Horizon College of Engineering, Bengaluru</p></header>
-          <p>Graduated with distinction, CGPA 9.10 out of 10.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap row" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
-      <div class="entries">
-        <article class="project">
-          <h3><a href="https://github.com/akashscherian/pharma-data-integrity-audit">PharmAudit</a></h3>
-          <p>Upload a batch record as a spreadsheet, PDF or photo. It checks 14 data integrity rules, flags unusual measurements and explains every problem in a report.</p>
-          <p class="stack">Python, Flask, scikit-learn, SQLite, Claude and GPT-4o</p>
-        </article>
-        <article class="project">
-          <h3><a href="https://github.com/akashscherian/AgriBot2.0">AgriBot 2.0</a></h3>
-          <p>A Raspberry Pi robot that spots leaf disease and waters plants when you press a button. My bachelor’s team project: I worked on the ML model and web dashboard, and co-authored the <a href="https://ieeexplore.ieee.org/document/10896026/">IEEE paper</a> about it.</p>
-          <p class="stack">Python, TensorFlow, OpenCV, Flask, Raspberry Pi</p>
-        </article>
-        <article class="project">
-          <h3><a href="https://github.com/akashscherian/Network-Packet-Analyzer">Network Packet Analyzer</a></h3>
-          <p>A dashboard that shows network traffic live and flags possible port scans. Its demo mode uses simulated traffic, so it runs without admin rights.</p>
-          <p class="stack">Python, Scapy, Streamlit, Plotly</p>
-        </article>
-        <p class="next">Building now: AP Guard, which matches invoices to purchase orders and flags duplicates.</p>
-      </div>
+    <section class="wrap ask" id="ask" aria-labelledby="ask-title">
+      <h2 id="ask-title">Ask about me</h2>
+      <div data-demo="ask"><p class="stage-wait">Loading…</p></div>
     </section>
 
     <section class="wrap row place" aria-labelledby="place-title">
@@ -205,12 +281,13 @@
       <a class="email" href="mailto:akashscherian@gmail.com">akashscherian<wbr>@gmail.com</a>
       <p class="links">
         <button class="text-button" id="copy" type="button">Copy email</button>
+        <a href="Akash_Suresh_Cherian_CV.pdf">CV (PDF)</a>
         <a href="https://www.linkedin.com/in/akash-s-cherian-a119b2118">LinkedIn</a>
         <a href="https://github.com/akashscherian">GitHub</a>
       </p>
     </section>
   </main>
 
-  <script src="script.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

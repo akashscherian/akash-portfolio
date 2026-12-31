@@ -1,0 +1,38 @@
+/* The name, drawn live by a small neural network (js/demos/hero.js) */
+.hero-net { scroll-margin-block: 1rem; }
+/* 5 is the width of "Akash Suresh" in em, so the name fills the column on every phone and tablet */
+.hero-net h1 { font-size: min((100vw - 2.5rem) / 5, 11.25rem); }
+
+.hero-net-picture { position: relative; }
+.hero-net-picture canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; color: var(--fg); background: var(--bg); visibility: hidden; }
+.hero-net.is-live .hero-net-picture canvas { visibility: visible; }
+.hero-net.is-live h1 { opacity: 0; }
+
+/* What it is doing and the form, further down. The height is kept free until the script fills it. */
+@media (scripting: enabled) {
+  .hero-net-slot { min-height: 10.5rem; margin-top: clamp(2.25rem, 5vh, 3.25rem); }
+}
+.hero-net-controls { display: grid; gap: 0.85rem 3rem; font-size: 0.95rem; line-height: 1.4; }
+.hero-net-say { color: var(--soft); }
+.hero-net-numbers { display: flex; gap: 1.25rem; font-variant-numeric: tabular-nums; }
+.hero-net-numbers b { display: inline-block; font-weight: 650; }
+.hero-net-numbers [data-step] { min-width: 3ch; }
+.hero-net-form { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 0.4rem 0.75rem; }
+.hero-net-form label { grid-column: 1 / -1; }
+.hero-net-form .field { width: 100%; min-width: 0; font-size: 1rem; }
+.hero-net-form .text-button { min-height: 2.75rem; }
+
+@media (min-width: 48rem) {
+  .hero-net-slot { min-height: 4.6rem; }
+  .hero-net-controls { grid-template-columns: 1fr 1fr; align-items: end; }
+}
+@media (min-width: 66rem) {
+  .hero-net-slot { min-height: 2.75rem; }
+  .hero-net-controls { align-items: center; }
+  .hero-net-form { grid-template-columns: auto 1fr auto auto; }
+  .hero-net-form label { grid-column: auto; }
+}
+@media print {
+  .hero-net-slot, .hero-net-picture canvas { display: none; }
+  .hero-net.is-live h1 { opacity: 1; }
+}

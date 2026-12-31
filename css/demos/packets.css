@@ -1,0 +1,134 @@
+.packets { container-type: inline-size; font-variant-numeric: tabular-nums; }
+.packets-live { position: relative; isolation: isolate; background: var(--bg); }
+
+/* The warning: a white sheet that turns black into white and white into black, sweeping in from "now" */
+.packets-live::after {
+  content: ""; position: absolute; inset: 0; background: #fff; mix-blend-mode: difference; pointer-events: none;
+  transform: scaleX(0); transform-origin: right; transition: transform 0.35s cubic-bezier(0.3, 0, 0.1, 1);
+}
+.packets-live.is-alarm::after { transform: none; }
+
+/* Room for the longest message, so nothing below moves when a warning comes */
+.packets-news { min-height: 10.7rem; padding: 1.1rem 1rem 1rem; }
+.packets-headline {
+  font-size: min(8.5cqi, 1.8rem); line-height: 1; font-weight: 800; font-stretch: 75%; letter-spacing: -0.02em; text-wrap: balance;
+}
+.packets-why { margin-top: 0.5rem; line-height: 1.4; }
+
+.packets-controls { display: grid; grid-template-columns: 3fr 2fr; gap: 0.5rem; padding: 0 1rem 1rem; }
+.packets-controls .btn { padding-inline: 0.5rem; white-space: nowrap; }
+.packets-controls .btn[aria-disabled="true"] { background: var(--tint); color: var(--fg); cursor: default; }
+
+/* Lanes */
+.packets-score { display: grid; grid-template-columns: 6.3rem minmax(0, 1fr); border-block: 2px solid var(--fg); }
+.packets-lanes { display: grid; grid-auto-rows: 2.75rem; min-width: 0; margin: 0; padding: 0; border: 0; border-right: 2px solid var(--fg); }
+.packets-lane {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.3rem; padding-inline: 0.5rem 0.4rem;
+  font-size: 0.9rem; font-weight: 650; font-stretch: 75%; cursor: pointer;
+}
+.packets-lane + .packets-lane { border-top: 1px solid var(--line); }
+.packets-lane:hover { background: var(--tint); }
+.packets-lane input { appearance: none; width: 0.85rem; height: 0.85rem; margin: 0; border: 2px solid var(--fg); cursor: inherit; }
+.packets-lane input:checked { background: var(--fg); }
+.packets-lane:has(:focus-visible) { outline: 3px solid currentColor; outline-offset: -3px; }
+.packets-lane input:focus-visible { outline: none; }
+.packets-lane:has(input:not(:checked)) { color: var(--soft); text-decoration: line-through; }
+.packets-count { font-weight: 400; text-align: right; }
+.packets-paper { display: block; width: 100%; height: 0; min-height: 100%; cursor: crosshair; } /* as tall as the labels */
+.packets-axis {
+  grid-column: 1 / -1; display: flex; justify-content: space-between; padding: 0.3rem 0.5rem 0.3rem 6.8rem;
+  border-top: 1px solid var(--line); font-size: 0.85rem; line-height: 1.3;
+}
+
+/* Gauges: whatever rises over the thick line sets off a warning */
+.packets-gauge { padding: 0.9rem 1rem 1rem; }
+.packets-gauge + .packets-gauge { border-top: 1px solid var(--line); }
+.packets-most { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 0.6rem; line-height: 1.25; }
+.packets-most b { display: block; font-weight: 700; }
+.packets-most strong { font-size: 2.6rem; line-height: 0.85; font-weight: 800; font-stretch: 75%; letter-spacing: -0.02em; }
+.packets-tank { position: relative; display: grid; grid-template: 1.9rem 1.5rem repeat(2, 1.9rem) / repeat(10, 1fr); }
+.packets-tank span {
+  display: grid; place-items: center; min-width: 0; margin: 1px; border: 1px solid var(--line);
+  font-size: 0.75rem; font-weight: 650; font-stretch: 62%; line-height: 1;
+}
+.packets-tank .is-on { background: var(--fg); border-color: var(--fg); color: var(--bg); animation: packets-pop 0.18s ease-out; }
+.packets-limit { grid-area: 2 / 1 / 3 / -1; display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; font-weight: 650; line-height: 1; white-space: nowrap; }
+.packets-limit::after { content: ""; flex: 1; border-top: 4px solid var(--fg); }
+.packets-dots { position: absolute; inset: 0; width: 100%; height: 100%; }
+@keyframes packets-pop { from { scale: 0.4; } }
+
+/* Table and the packet being read */
+.packets-reader { border-top: 2px solid var(--fg); }
+.packets-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.9rem; font-stretch: 75%; line-height: 1.2; }
+.packets-table caption { padding: 0.8rem 1rem 0.3rem; text-align: left; font-size: 1.0625rem; font-weight: 700; font-stretch: 100%; }
+.packets-table th { padding: 0.4rem 0.3rem; text-align: left; font-weight: 500; color: var(--soft); }
+.packets-table td { height: 2.75rem; padding: 0 0.3rem; border-top: 1px solid var(--line); white-space: nowrap; overflow: hidden; }
+.packets-table tbody tr { cursor: pointer; }
+.packets-table tbody tr:hover { background: var(--tint); }
+.packets-table tbody tr.is-picked { background: var(--fg); color: var(--bg); }
+.packets-table tbody tr:nth-child(n + 7) { display: none; }
+.packets-table .packets-extra { display: none; }
+.packets-table .packets-number { text-align: right; padding-right: 0.7rem; }
+.packets-table th { font-size: 0.85rem; }
+.packets-table .packets-from { width: 26%; }
+.packets-table .packets-number { width: 16%; }
+.packets-table .packets-time { width: 22%; padding-left: 1rem; }
+.packets-table td.packets-time { padding-left: 0; }
+.packets-table button { width: 100%; height: 100%; padding: 0 0 0 1rem; background: none; border: 0; text-align: left; font-variant-numeric: inherit; }
+.packets-table button:focus-visible { outline-offset: -3px; }
+
+/* Both texts share one cell, so switching between them moves nothing */
+.packets-detail > div { grid-area: 1 / 1; }
+.packets-detail .is-away { visibility: hidden; }
+.packets-detail { display: grid; align-items: start; min-height: 21rem; padding: 1rem; border-top: 2px solid var(--fg); line-height: 1.4; }
+.packets-title { margin-bottom: 0.4rem; font-size: 1.35rem; line-height: 1.1; font-weight: 800; font-stretch: 80%; }
+.packets-detail dl > div { display: grid; grid-template-columns: 5.5rem 1fr; padding-block: 0.4rem; }
+.packets-detail dd { overflow-wrap: anywhere; }
+.packets-detail .packets-key { margin-top: 0.6rem; }
+.packets-detail .packets-key > div { padding-block: 0.25rem; line-height: 1.3; }
+
+@container (max-width: 19rem) {
+  .packets-news { min-height: 12.2rem; }
+  .packets-table { font-stretch: 62%; }
+  .packets-tank span { font-size: 0.56rem; }
+}
+@container (min-width: 34rem) {
+  .packets-tank span { font-size: 0.9rem; font-stretch: 75%; }
+  .packets-headline { font-size: min(4.1cqi, 2.9rem); }
+  .packets-news { min-height: 8.5rem; padding: 1.4rem 1.5rem 1rem; }
+  .packets-controls { display: flex; padding: 0 1.5rem 1.4rem; }
+  .packets-controls .btn { padding-inline: 1.1rem; min-width: 6.5rem; }
+  .packets-controls .is-main { min-width: 11.5rem; }
+  .packets-score { grid-template-columns: 8.5rem minmax(0, 1fr); }
+  .packets-lanes { grid-auto-rows: 3.5rem; }
+  .packets-lane { gap: 0.6rem; padding-inline: 1.5rem 0.8rem; font-size: 1rem; font-stretch: 88%; }
+  .packets-axis { padding-left: 9rem; }
+  .packets-gauge { padding: 1.1rem 1.5rem 1.4rem; }
+  .packets-table { font-stretch: 88%; }
+  .packets-table .packets-extra { display: table-cell; }
+  .packets-table .packets-from, .packets-table .packets-number { width: auto; }
+  .packets-table .packets-time { width: 17%; padding-left: 1.5rem; }
+  .packets-table td.packets-time { padding-left: 0; }
+  .packets-table button { padding-left: 1.5rem; }
+  .packets-table caption { padding-inline: 1.5rem; }
+  .packets-detail { min-height: 19rem; padding: 1.1rem 1.5rem; }
+}
+@container (min-width: 45rem) {
+  .packets-news { min-height: 0; }
+  .packets-why { font-size: 1rem; white-space: nowrap; }
+}
+@container (min-width: 58rem) {
+  .packets-why { font-size: inherit; }
+  .packets-gauges { display: grid; grid-template-columns: 1fr 1fr; }
+  .packets-gauge + .packets-gauge { border-top: 0; border-left: 1px solid var(--line); }
+  .packets-tank { grid-template-rows: 2.2rem 1.5rem repeat(2, 2.2rem); }
+  .packets-tank span { font-size: 0.95rem; font-stretch: 80%; }
+  .packets-reader { display: grid; grid-template-columns: 1fr 21rem; }
+  .packets-detail { min-height: 0; border-top: 0; border-left: 2px solid var(--fg); }
+}
+@media (pointer: fine) {
+  @container (min-width: 34rem) {
+    .packets-table td { height: 2.25rem; }
+    .packets-table tbody tr:nth-child(n + 7) { display: table-row; }
+  }
+}

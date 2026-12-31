@@ -1,3 +1,7 @@
+/* Demos: each file in js/demos exports mount(element, options) and may return
+   { pause, resume, theme }. They only run while they're on screen. */
+const running = new Set();
+
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 /* Invert colours */
@@ -6,11 +10,13 @@ const invert = document.getElementById("invert");
 
 function setTheme(theme) {
   root.dataset.theme = theme;
-  invert.setAttribute("aria-pressed", String(theme === "dark"));
+  for (const demo of running) demo.api.theme?.();
 }
-setTheme(root.dataset.theme);
 
+// A second swap during the first one can freeze the tab, so it has to wait.
+let turning = null;
 invert.addEventListener("click", () => {
+  if (turning) return;
   const next = root.dataset.theme === "dark" ? "light" : "dark";
   try { localStorage.setItem("portfolio-theme", next); } catch { /* private mode */ }
 
@@ -22,7 +28,9 @@ invert.addEventListener("click", () => {
   const x = box.left + 10;
   const y = box.top + box.height / 2;
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  document.startViewTransition(() => setTheme(next)).ready.then(() => {
+  turning = document.startViewTransition(() => setTheme(next));
+  turning.finished.finally(() => { turning = null; });
+  turning.ready.then(() => {
     root.animate(
       { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
       { duration: 450, easing: "ease-out", pseudoElement: "::view-transition-new(root)" }
@@ -30,48 +38,50 @@ invert.addEventListener("click", () => {
   }).catch(() => {});
 });
 
-/* The name stretches near the pointer */
-const nameEl = document.getElementById("name");
-const fullName = nameEl.textContent.trim().replace(/\s+/g, " ");
-const letters = [];
-for (const line of nameEl.querySelectorAll(".line")) {
-  const text = line.textContent;
-  line.textContent = "";
-  line.setAttribute("aria-hidden", "true");
-  for (const char of text) {
-    const span = document.createElement("span");
-    span.className = "letter";
-    span.textContent = char;
-    line.append(span);
-    letters.push(span);
+/* Pause demos that are off screen or in a hidden tab */
+const onScreen = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    const demo = [...running].find((d) => d.el === entry.target);
+    if (!demo) continue;
+    demo.visible = entry.isIntersecting;
+    update(demo);
+  }
+});
+function update(demo) {
+  const shouldRun = demo.visible && !document.hidden;
+  if (shouldRun === demo.active) return;
+  demo.active = shouldRun;
+  if (shouldRun) demo.api.resume?.();
+  else demo.api.pause?.();
+}
+document.addEventListener("visibilitychange", () => running.forEach(update));
+
+/* Demos change height when they load. Until the visitor moves, keep the section
+   from a link such as #secret in place. */
+let goal = null;
+const aim = () => { goal = document.getElementById(location.hash.slice(1)); };
+for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+  addEventListener(type, () => { goal = null; }, { passive: true });
+}
+addEventListener("hashchange", aim);
+aim();
+
+async function load(el) {
+  try {
+    const { mount } = await import(`./demos/${el.dataset.demo}.js`);
+    const api = (await mount(el, { reducedMotion })) ?? {};
+    running.add({ el, api, visible: false, active: false });
+    onScreen.observe(el);
+    goal?.scrollIntoView({ behavior: "instant" });
+  } catch (error) {
+    console.error(`Demo "${el.dataset.demo}" did not load`, error);
+    const wait = el.querySelector(".stage-wait");
+    if (wait) wait.textContent = "This demo did not load. The code link above still works.";
   }
 }
-nameEl.setAttribute("aria-label", fullName);
 
-let frame = 0;
-function stretchAt(x, y) {
-  cancelAnimationFrame(frame);
-  frame = requestAnimationFrame(() => {
-    const reach = parseFloat(getComputedStyle(nameEl).fontSize) * 1.25;
-    const boxes = letters.map((el) => el.getBoundingClientRect());
-    letters.forEach((el, i) => {
-      const b = boxes[i];
-      const distance = Math.hypot(b.left + b.width / 2 - x, (b.top + b.height / 2 - y) * 1.4);
-      const pull = Math.max(0, 1 - distance / reach);
-      el.style.setProperty("--w", (75 + 50 * pull).toFixed(1));
-      el.style.setProperty("--b", Math.round(800 + 100 * pull));
-    });
-  });
-}
-function relax() {
-  cancelAnimationFrame(frame);
-  letters.forEach((el) => el.removeAttribute("style"));
-}
-if (!reducedMotion.matches) {
-  nameEl.addEventListener("pointermove", (e) => stretchAt(e.clientX, e.clientY));
-  nameEl.addEventListener("pointerleave", relax);
-  nameEl.addEventListener("pointercancel", relax);
-}
+/* Load every demo right away, but none of them runs until it's visible. */
+document.querySelectorAll("[data-demo]").forEach(load);
 
 /* Find five mistakes */
 const MISTAKES = {
@@ -164,12 +174,14 @@ setInterval(tick, 5000);
 
 /* Copy email */
 const copy = document.getElementById("copy");
+let copyTimer = 0;
 copy.addEventListener("click", async () => {
+  clearTimeout(copyTimer);
   try {
     await navigator.clipboard.writeText("akashscherian@gmail.com");
     copy.textContent = "Copied";
   } catch {
     copy.textContent = "Could not copy, please select it above";
   }
-  setTimeout(() => { copy.textContent = "Copy email"; }, 2500);
+  copyTimer = setTimeout(() => { copy.textContent = "Copy email"; }, 2500);
 });

@@ -1,14 +1,19 @@
 # akash-portfolio
 
-My portfolio: [akashscherian.github.io/akash-portfolio](https://akashscherian.github.io/akash-portfolio/)
+My portfolio: **[akashscherian.github.io/akash-portfolio](https://akashscherian.github.io/akash-portfolio/)**
 
-![Preview of the site](preview.png)
+![The top of the site: my name, drawn by a small neural network](preview.png)
 
-Black, white, and one small game: find five mistakes in a pharma batch record.
+A black and white site where you can try my projects instead of reading about them. I built it with AI coding tools.
 
-- Plain HTML, CSS and JavaScript. No framework, no build step.
-- Fonts are stored in the repo, so the page loads nothing from third parties.
-- Works with a keyboard, follows the system's light or dark setting and respects reduced motion.
+## What runs in your browser
+
+- **The name at the top** is drawn by a small neural network that trains while you watch. You can teach it another word.
+- **[PharmAudit](https://akashscherian.github.io/akash-portfolio/#pharmaudit):** break a record and see which of 14 data rules catches it.
+- **[AgriBot 2.0](https://akashscherian.github.io/akash-portfolio/#agribot):** drive the robot through a field, photograph leaves and water the dry plants.
+- **[Network Packet Analyzer](https://akashscherian.github.io/akash-portfolio/#packets):** start a port scan on simulated traffic and wait for the warning.
+- **[Secret sharing](https://akashscherian.github.io/akash-portfolio/#secret):** see why three people can rebuild a secret and two can't.
+- **[Ask about me](https://akashscherian.github.io/akash-portfolio/#ask):** a small search engine (BM25) over facts about me. It isn't a chatbot.
 
 ## Run it
 
@@ -16,7 +21,21 @@ Black, white, and one small game: find five mistakes in a pharma batch record.
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
+Open `http://localhost:8000`. The tests need Node.js 20 or newer:
+
+```bash
+npm test
+```
+
+## How it's built
+
+Plain HTML, CSS and JavaScript, with no framework, no build step and no third-party requests.
+
+- `js/logic/` holds the logic of each demo without any page code, so Node can test it.
+- `js/demos/` draws the demos. Each one pauses when it's off screen.
+- `js/main.js` loads the demos and handles the colours, the "Find five mistakes" game and the clock.
+
+It works with a keyboard and respects the reduced motion setting.
 
 ## Credits
 

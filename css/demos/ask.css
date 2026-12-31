@@ -1,0 +1,65 @@
+/* Ask about me: a question field, one answer, and how it was found */
+.ask-intro { max-width: 68ch; color: var(--soft); text-wrap: pretty; }
+
+.ask-form { margin-top: 2rem; container-type: inline-size; }
+.ask-label { display: block; font-weight: 650; }
+.ask-input {
+  display: block; width: 100%; height: clamp(3.75rem, 2.9rem + 3.4vw, 6rem); padding: 0; margin: 0;
+  background: none; color: var(--fg); border: 0; border-bottom: 5px solid var(--fg); border-radius: 0; appearance: none;
+  font-family: inherit; font-weight: 800; font-stretch: 75%; letter-spacing: -0.02em; word-spacing: 0.06em; line-height: 1.1;
+  /* The question shrinks to fit the line. --n is its length. */
+  font-size: clamp(1.25rem, calc(100cqi / (var(--n, 26) * 0.44)), clamp(2.1rem, 1.3rem + 3vw, 4rem));
+}
+.ask-input::placeholder { color: var(--soft); opacity: 1; }
+.ask-input:focus-visible { outline: none; border-bottom-width: 10px; }
+.ask-input::selection { background: var(--fg); color: var(--bg); }
+
+.ask-examples { position: relative; display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+.ask-example { border-width: 1px; font-weight: 500; padding-inline: 0.9rem; }
+
+.ask-result { display: grid; margin-top: 2.25rem; border-top: 1px solid var(--line); }
+.ask-answer { display: grid; align-content: start; padding-block: 1.75rem; min-width: 0; }
+.ask-answer > * { grid-area: 1 / 1; min-width: 0; }
+.ask-text { font-size: clamp(1.4rem, 1.15rem + 1.05vw, 2.05rem); font-weight: 500; line-height: 1.24; letter-spacing: -0.015em; text-wrap: pretty; overflow-wrap: anywhere; }
+.ask-text[data-size="m"] { font-size: clamp(1.6rem, 1.25rem + 1.5vw, 2.6rem); line-height: 1.16; }
+.ask-text[data-size="l"] { font-size: clamp(1.9rem, 1.35rem + 2.4vw, 3.5rem); line-height: 1.04; font-weight: 800; font-stretch: 75%; letter-spacing: -0.025em; }
+.ask-ghost { visibility: hidden; margin-bottom: 3.5rem; pointer-events: none; user-select: none; }
+.ask-hit { background: none; color: inherit; font-weight: 750; text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.16em; }
+.ask-links { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.ask-links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+
+.ask-how { border-top: 1px solid var(--line); padding-block: 1.75rem 0; min-width: 0; }
+.ask-parsed { min-height: 3.1em; margin-top: 0.6rem; color: var(--soft); line-height: 1.5; overflow-wrap: anywhere; }
+.ask-parsed .ask-hit, .ask-parsed s { color: var(--fg); }
+.ask-legend, .ask-note { color: var(--soft); font-size: 0.95rem; line-height: 1.45; }
+.ask-note { min-height: 4.35em; }
+.ask-legend .ask-hit, .ask-legend s { color: var(--fg); }
+
+.ask-rank { list-style: none; margin: 1rem 0 0.9rem; padding: 0; height: 18.75rem; overflow: hidden; border-top: 1px solid var(--line); }
+.ask-row { height: 3.75rem; border-bottom: 1px solid var(--line); }
+.ask-pick {
+  display: grid; grid-template-columns: 1fr auto; align-content: center; gap: 0.35rem 1rem; width: 100%; height: 100%; padding: 0 0.75rem;
+  background: var(--bg); color: var(--fg); border: 0; border-radius: 0; text-align: left; font-weight: 600; line-height: 1.2;
+}
+.ask-pick:hover:not(:disabled) { background: var(--tint); }
+.ask-pick[aria-pressed="true"], .ask-pick[aria-pressed="true"]:hover { background: var(--fg); color: var(--bg); }
+.ask-pick:disabled { color: var(--soft); cursor: default; }
+.ask-pick:focus-visible { outline-offset: -6px; }
+.ask-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ask-score { font-variant-numeric: tabular-nums; }
+.ask-bar { position: relative; grid-column: 1 / -1; height: 12px; }
+.ask-bar::before { content: ""; position: absolute; inset: 5.5px 0 auto; height: 1px; background: currentColor; opacity: 0.35; }
+.ask-bar::after { content: ""; position: absolute; left: calc(var(--min) * 100%); top: 0; width: 2px; height: 12px; background: currentColor; }
+.ask-fill { position: absolute; inset: 4px 0 auto; height: 4px; background: currentColor; transform: scaleX(0); transform-origin: left; }
+
+@media (max-width: 47.99rem) {
+  /* One row that scrolls sideways, so the answer stays close to the field. */
+  .ask-examples { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1.25rem; padding: 7px 1.25rem; scrollbar-width: none; }
+  .ask-examples::-webkit-scrollbar { display: none; }
+  .ask-example { flex: none; }
+}
+@media (min-width: 60rem) {
+  .ask-result { grid-template-columns: 1.35fr 1fr; }
+  .ask-answer { padding-right: 3rem; }
+  .ask-how { border-top: 0; border-left: 1px solid var(--line); padding: 1.75rem 0 0 2rem; }
+}

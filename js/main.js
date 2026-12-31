@@ -1,3 +1,7 @@
+/* Demos: each file in js/demos exports mount(element, options) and may return
+   { pause, resume, theme }. They only run while they're on screen. */
+const running = new Set();
+
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 /* Invert colours */
@@ -6,9 +10,8 @@ const invert = document.getElementById("invert");
 
 function setTheme(theme) {
   root.dataset.theme = theme;
-  invert.setAttribute("aria-pressed", String(theme === "dark"));
+  for (const demo of running) demo.api.theme?.();
 }
-setTheme(root.dataset.theme);
 
 invert.addEventListener("click", () => {
   const next = root.dataset.theme === "dark" ? "light" : "dark";
@@ -30,48 +33,47 @@ invert.addEventListener("click", () => {
   }).catch(() => {});
 });
 
-/* The name stretches near the pointer */
-const nameEl = document.getElementById("name");
-const fullName = nameEl.textContent.trim().replace(/\s+/g, " ");
-const letters = [];
-for (const line of nameEl.querySelectorAll(".line")) {
-  const text = line.textContent;
-  line.textContent = "";
-  line.setAttribute("aria-hidden", "true");
-  for (const char of text) {
-    const span = document.createElement("span");
-    span.className = "letter";
-    span.textContent = char;
-    line.append(span);
-    letters.push(span);
+/* Pause demos that are off screen or in a hidden tab */
+const onScreen = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    const demo = [...running].find((d) => d.el === entry.target);
+    if (!demo) continue;
+    demo.visible = entry.isIntersecting;
+    update(demo);
+  }
+});
+function update(demo) {
+  const shouldRun = demo.visible && !document.hidden;
+  if (shouldRun === demo.active) return;
+  demo.active = shouldRun;
+  if (shouldRun) demo.api.resume?.();
+  else demo.api.pause?.();
+}
+document.addEventListener("visibilitychange", () => running.forEach(update));
+
+async function load(el) {
+  try {
+    const { mount } = await import(`./demos/${el.dataset.demo}.js`);
+    const api = (await mount(el, { reducedMotion })) ?? {};
+    running.add({ el, api, visible: false, active: false });
+    onScreen.observe(el);
+  } catch (error) {
+    console.error(`Demo "${el.dataset.demo}" did not load`, error);
+    const wait = el.querySelector(".stage-wait");
+    if (wait) wait.textContent = "This demo did not load. The code link above still works.";
   }
 }
-nameEl.setAttribute("aria-label", fullName);
 
-let frame = 0;
-function stretchAt(x, y) {
-  cancelAnimationFrame(frame);
-  frame = requestAnimationFrame(() => {
-    const reach = parseFloat(getComputedStyle(nameEl).fontSize) * 1.25;
-    const boxes = letters.map((el) => el.getBoundingClientRect());
-    letters.forEach((el, i) => {
-      const b = boxes[i];
-      const distance = Math.hypot(b.left + b.width / 2 - x, (b.top + b.height / 2 - y) * 1.4);
-      const pull = Math.max(0, 1 - distance / reach);
-      el.style.setProperty("--w", (75 + 50 * pull).toFixed(1));
-      el.style.setProperty("--b", Math.round(800 + 100 * pull));
-    });
-  });
+/* Load every demo right away. They have their final height early, so links such
+   as #secret land in the right place, and none of them runs until it's visible. */
+let visitorMoved = false;
+for (const type of ["wheel", "touchmove", "keydown", "pointerdown"]) {
+  addEventListener(type, () => { visitorMoved = true; }, { once: true, passive: true });
 }
-function relax() {
-  cancelAnimationFrame(frame);
-  letters.forEach((el) => el.removeAttribute("style"));
-}
-if (!reducedMotion.matches) {
-  nameEl.addEventListener("pointermove", (e) => stretchAt(e.clientX, e.clientY));
-  nameEl.addEventListener("pointerleave", relax);
-  nameEl.addEventListener("pointercancel", relax);
-}
+Promise.all([...document.querySelectorAll("[data-demo]")].map(load)).then(() => {
+  const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (target && !visitorMoved) target.scrollIntoView({ behavior: "instant" });
+});
 
 /* Find five mistakes */
 const MISTAKES = {

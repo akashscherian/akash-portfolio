@@ -1,13 +1,13 @@
 @font-face {
   font-family: "Archivo";
-  src: url("fonts/archivo.woff2") format("woff2");
+  src: url("../fonts/archivo.woff2") format("woff2");
   font-weight: 100 900;
   font-stretch: 62% 125%;
   font-display: swap;
 }
 @font-face {
   font-family: "Reenie Beanie";
-  src: url("fonts/reenie-beanie.woff2") format("woff2");
+  src: url("../fonts/reenie-beanie.woff2") format("woff2");
   font-display: swap;
 }
 
@@ -16,6 +16,7 @@
   --fg: #000;
   --soft: #595959;
   --line: #d4d4d4;
+  --tint: #f2f2f2;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -23,6 +24,7 @@
   --fg: #fff;
   --soft: #a6a6a6;
   --line: #3a3a3a;
+  --tint: #161616;
   color-scheme: dark;
 }
 
@@ -40,6 +42,7 @@ h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 700; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 a:hover { text-decoration-thickness: 3px; }
 button { font: inherit; color: inherit; cursor: pointer; }
+::selection { background: var(--fg); color: var(--bg); }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 [hidden] { display: none !important; }
 
@@ -48,7 +51,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .skip:focus { top: 1rem; }
 
 /* Header */
-.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.25rem; }
+.top { display: flex; align-items: center; gap: 0.25rem 2rem; padding-block: 1.25rem; }
+.brand { font-weight: 700; margin-right: auto; }
 .top nav { display: flex; gap: 1.5rem; }
 .top a { text-decoration: none; padding-block: 0.6rem; }
 .top a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
@@ -63,19 +67,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 [data-theme="dark"] .invert:hover .invert-dot { rotate: 270deg; }
 
 /* Name */
-.hero { padding-block: clamp(2.5rem, 8vh, 6rem) clamp(4rem, 10vh, 7rem); }
-h1 {
-  font-size: clamp(3.1rem, 14.2vw, 11.25rem);
-  line-height: 0.86;
-  letter-spacing: -0.035em;
-  font-weight: 800;
-  font-stretch: 75%;
-  cursor: default;
-}
-h1 .line { display: block; white-space: nowrap; }
-h1 .letter { font-variation-settings: "wdth" var(--w, 75), "wght" var(--b, 800); }
-.intro { display: grid; gap: 1.5rem 3rem; margin-top: clamp(2rem, 5vh, 3.5rem); }
+.hero { padding-top: clamp(1rem, 4vh, 3rem); }
+h1 { font-size: clamp(3.1rem, 14.2vw, 11.25rem); line-height: 0.86; letter-spacing: -0.035em; font-weight: 800; font-stretch: 75%; }
+.intro { display: grid; grid-template-columns: 7.5rem 1fr; align-items: start; gap: 1.5rem 1.25rem; margin-top: clamp(2rem, 5vh, 3.5rem); }
+.intro > div { grid-column: 1 / -1; }
+.portrait { display: block; width: 7.5rem; height: 7.5rem; object-fit: cover; object-position: 50% 10%; }
 .lede { font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.1rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.015em; max-width: 22ch; text-wrap: balance; }
+.facts { margin-top: 0.75rem; }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
 .links a, .text-button { padding-block: 0.5rem; }
 .button { background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 650; padding: 0.75rem 1.35rem !important; border: 2px solid var(--fg); }
@@ -84,8 +82,8 @@ h1 .letter { font-variation-settings: "wdth" var(--w, 75), "wght" var(--b, 800);
 .text-button:hover { text-decoration-thickness: 3px; }
 
 /* Game: a dark band with white paper in both themes */
-.game { background: #000; color: #fff; padding-block: clamp(3.5rem, 8vw, 6rem); }
-[data-theme="dark"] .game { background: #1c1c1c; }
+.game { background: #000; color: #fff; margin-top: clamp(4rem, 9vw, 7rem); padding-block: clamp(3.5rem, 8vw, 6rem); }
+[data-theme="dark"] .game { background: #161616; }
 .game-grid { display: grid; gap: 2rem 3.5rem; }
 .game-head p { max-width: 52ch; text-wrap: pretty; margin-top: 0.9rem; color: #cfcfcf; }
 .paper { position: relative; background: #fff; color: #000; padding: clamp(1rem, 3vw, 2rem); overflow: hidden; }
@@ -127,15 +125,34 @@ h1 .letter { font-variation-settings: "wdth" var(--w, 75), "wght" var(--b, 800);
 .entries article > p, .entries article ul { max-width: 62ch; margin-top: 0.6rem; }
 .entries ul { padding-left: 1.15rem; }
 .entries li { margin-top: 0.25rem; }
-/* The title link covers the whole card. Other links in a card sit above it. */
-.project { position: relative; border-top: 2px solid var(--fg); padding: 1.1rem 0; margin-bottom: -1.1rem; transition: box-shadow 0.2s, background-color 0.12s, color 0.12s; }
-.project h3 a { text-decoration: none; }
-.project h3 a::after { content: ""; position: absolute; inset: 0; }
-.project p a { position: relative; z-index: 1; }
-.project h3 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); letter-spacing: -0.015em; }
-.project:is(:hover, :has(:focus-visible)) { background: var(--fg); color: var(--bg); box-shadow: 1.1rem 0 var(--fg), -1.1rem 0 var(--fg); }
-.project:is(:hover, :has(:focus-visible)) .stack { color: inherit; }
-.next { border-top: 2px solid var(--fg); padding-top: 1.1rem; }
+
+/* Projects: a heading, then a demo on a framed stage */
+.projects { padding-top: clamp(4.5rem, 10vw, 8rem); }
+.projects-head { display: grid; gap: 0.75rem; }
+.projects-head h2 { font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.25rem); font-stretch: 75%; font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; }
+.projects-head p { color: var(--soft); font-size: 1.2rem; }
+.project { padding-top: clamp(3.5rem, 8vw, 6.5rem); scroll-margin-top: -1.5rem; }
+.project-head { display: grid; gap: 1rem 3rem; margin-bottom: 1.75rem; }
+.project h3 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.9rem); line-height: 1; font-stretch: 75%; font-weight: 800; letter-spacing: -0.025em; }
+.project-head p { max-width: 60ch; }
+.project-head .stack { margin-top: 0.6rem; }
+.project-head .links { margin-top: 0.4rem; }
+.stage { border: 2px solid var(--fg); background: var(--bg); min-height: 20rem; }
+.stage-wait { padding: 1.25rem; color: var(--soft); }
+.stage-note { margin-top: 0.75rem; max-width: 70ch; color: var(--soft); font-size: 0.95rem; line-height: 1.45; }
+.ask { padding-top: clamp(4rem, 9vw, 7rem); }
+.ask h2 { margin-bottom: 1.25rem; }
+
+/* Shared controls for the demos */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1.1rem;
+  background: var(--bg); color: var(--fg); border: 2px solid var(--fg); border-radius: 0; font-weight: 650; line-height: 1.15;
+}
+.btn:hover:not(:disabled), .btn[aria-pressed="true"], .btn.is-main { background: var(--fg); color: var(--bg); }
+.btn.is-main:hover:not(:disabled) { background: var(--bg); color: var(--fg); }
+.btn:disabled { border-color: var(--line); color: var(--soft); cursor: not-allowed; }
+.field { min-height: 2.75rem; padding: 0.5rem 0.75rem; background: var(--bg); color: var(--fg); border: 2px solid var(--fg); border-radius: 0; font: inherit; }
+.field::placeholder { color: var(--soft); opacity: 1; }
 
 .place-grid { display: grid; gap: 2rem 3rem; align-items: center; }
 .map { width: min(100%, 17rem); height: auto; overflow: visible; }
@@ -152,16 +169,24 @@ dd { font-weight: 550; font-variant-numeric: tabular-nums; }
 .email:hover { text-decoration-thickness: 0.12em; }
 
 @media (min-width: 48rem) {
-  .intro { grid-template-columns: 1fr 1fr; }
+  .intro { grid-template-columns: 11rem 1fr; column-gap: 3rem; }
+  .portrait { width: 11rem; height: 11rem; }
+  .intro > div { grid-column: 2; }
   .place-grid { grid-template-columns: 17rem 1fr; }
 }
 @media (min-width: 60rem) {
+  .project-head { grid-template-columns: 1fr 1.4fr; }
+  .intro { grid-template-columns: 11rem 1fr 1.35fr; }
+  .intro > div { grid-column: 3; }
   .row { grid-template-columns: 15rem 1fr; }
   .game-grid { grid-template-columns: 1.65fr 1fr; }
   .game-head { grid-column: 1 / -1; }
 }
+@media (max-width: 44rem) {
+  .top { flex-wrap: wrap; padding-bottom: 0.5rem; }
+  .top nav { order: 3; width: 100%; justify-content: space-between; gap: 0.75rem; }
+}
 @media (max-width: 30rem) {
-  .top nav { gap: 1.1rem; }
   .paper { margin-inline: -0.5rem; padding-inline: 0.75rem; }
   .paper th { font-size: 0.92rem; padding-right: 0.35rem; }
   .paper td button { font-size: 1.55rem; padding-inline: 0.1rem; }
@@ -181,7 +206,7 @@ dd { font-weight: 550; font-variant-numeric: tabular-nums; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media print {
-  .top, .game, .map, .text-button { display: none; }
+  .top nav, .invert, .game, .stage, .stage-note, .ask, .map, .text-button { display: none; }
   .row, .hero, .contact { padding-block: 1.5rem; }
 }
 
